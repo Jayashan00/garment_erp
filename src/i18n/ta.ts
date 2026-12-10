@@ -3,6 +3,15 @@ import type en from './en';
 const ta: Record<keyof typeof en, string> = {
   app_name: 'கார்மென்ட் ERP',
   // common
+  menu: 'மெனு',
+  help_title: 'இந்தப் பக்கம் எப்படி வேலை செய்கிறது',
+  help_show: 'உதவியைக் காட்டு',
+  help_hide: 'மறை',
+  d_flow: 'இப்போது எல்லாம் எங்கே உள்ளது',
+  d_quick: 'நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?',
+  qa_receive_fabric: 'துணி பெறு',
+  qa_line_output: 'லைன் உற்பத்தியை இடு',
+  qa_attendance: 'வருகையைப் பதிவு செய்',
   add: 'சேர்', edit: 'திருத்து', delete: 'நீக்கு', save: 'சேமி', cancel: 'ரத்து செய்', confirm: 'உறுதிப்படுத்து', view: 'பார்',
   search: 'தேடு…', select: 'தேர்ந்தெடு…', all: 'அனைத்தும்', date: 'திகதி', qty: 'அளவு', note: 'குறிப்பு', actions: 'செயல்கள்',
   status: 'நிலை', name: 'பெயர்', code: 'குறியீடு', balance: 'மீதி', style: 'ஸ்டைல்', style_no: 'ஸ்டைல் எண்',

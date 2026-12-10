@@ -42,13 +42,13 @@ export default function Delivery() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader help="delivery"
         title={t('m_delivery')} sub={t('sub_delivery')}
         actions={
           edit ? (
             <>
-              <Btn variant="ghost" onClick={() => { setErr(''); setCust({}); }}><Plus size={16} />{t('del_add_customer')}</Btn>
-              <Btn onClick={() => { setErr(''); setF({ date: today(), styleId: '', customerId: '', qty: 0, vehicle: '', driver: '' }); }}><Truck size={16} />{t('del_new')}</Btn>
+              <Btn variant="ghost" onClick={() => { setErr(''); setCust({}); }}><Plus size={19} />{t('del_add_customer')}</Btn>
+              <Btn onClick={() => { setErr(''); setF({ date: today(), styleId: '', customerId: '', qty: 0, vehicle: '', driver: '' }); }}><Truck size={19} />{t('del_new')}</Btn>
             </>
           ) : <Badge>{t('view_only')}</Badge>
         }
@@ -68,9 +68,7 @@ export default function Delivery() {
         <Table
           rows={[...s.deliveries].sort((a, b) => b.no.localeCompare(a.no))} empty={t('no_data')}
           cols={[
-            { h: t('del_no'), r: (d) => <span className="font-mono text-xs font-bold text-ink-900">{d.no}</span> },
-            { h: t('date'), r: (d) => d.date },
-            { h: t('style'), r: (d) => <span className="font-semibold text-ink-900">{style(d.styleId)?.styleNo} · {style(d.styleId)?.name}</span> },
+            { h: t('style'), r: (d) => <div><p className="font-bold text-ink-900">{style(d.styleId)?.styleNo} · {style(d.styleId)?.name}</p><p className="text-sm text-stone-600">{d.no} · {d.date}</p></div> },
             { h: t('del_deliver_to'), r: (d) => <div><p className="font-medium">{customer(d.customerId)?.name}</p><p className="text-xs text-stone-500">{customer(d.customerId)?.location}</p></div> },
             { h: t('qty'), right: true, r: (d) => <b>{q(d.qty)}</b> },
             { h: t('del_vehicle'), r: (d) => <div><p>{d.vehicle}</p><p className="text-xs text-stone-500">{d.driver}</p></div> },
@@ -78,8 +76,8 @@ export default function Delivery() {
             {
               h: '', r: (d) => (
                 <div className="flex gap-1.5">
-                  {edit && d.status === 'dispatched' && <Btn small variant="soft" onClick={() => s.update('deliveries', d.id, { status: 'delivered' })}><Check size={13} />{t('del_mark')}</Btn>}
-                  <Btn small variant="ghost" onClick={() => setNote(d)}><Printer size={13} />{t('print')}</Btn>
+                  {edit && d.status === 'dispatched' && <Btn small variant="soft" onClick={() => s.update('deliveries', d.id, { status: 'delivered' })}><Check size={15} />{t('del_mark')}</Btn>}
+                  <Btn small variant="ghost" onClick={() => setNote(d)}><Printer size={15} />{t('print')}</Btn>
                 </div>
               ),
             },
@@ -115,7 +113,7 @@ export default function Delivery() {
             { h: t('location'), r: (c) => c.location },
             { h: t('phone'), r: (c) => c.phone },
             { h: t('del_total_delivered'), right: true, r: (c) => q(sum(s.deliveries.filter((d) => d.customerId === c.id), (d) => d.qty)) },
-            { h: '', r: (c) => (edit ? <Btn small variant="ghost" onClick={() => { setErr(''); setCust(c); }}><Pencil size={13} />{t('edit')}</Btn> : null) },
+            { h: '', r: (c) => (edit ? <Btn small variant="ghost" onClick={() => { setErr(''); setCust(c); }}><Pencil size={15} />{t('edit')}</Btn> : null) },
           ]}
         />
       )}

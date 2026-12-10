@@ -3,6 +3,15 @@ import type en from './en';
 const si: Record<keyof typeof en, string> = {
   app_name: 'ගාමන්ට් ERP',
   // common
+  menu: 'මෙනුව',
+  help_title: 'මෙම පිටුව වැඩ කරන ආකාරය',
+  help_show: 'උදව් පෙන්වන්න',
+  help_hide: 'සඟවන්න',
+  d_flow: 'දැන් සියල්ල ඇති තැන්',
+  d_quick: 'ඔබට කුමක් කිරීමට අවශ්‍යද?',
+  qa_receive_fabric: 'රෙදි ලබාගන්න',
+  qa_line_output: 'ලයින් නිෂ්පාදනය දමන්න',
+  qa_attendance: 'පැමිණීම සටහන් කරන්න',
   add: 'එකතු කරන්න', edit: 'සංස්කරණය', delete: 'මකන්න', save: 'සුරකින්න', cancel: 'අවලංගු කරන්න', confirm: 'තහවුරු කරන්න', view: 'බලන්න',
   search: 'සොයන්න…', select: 'තෝරන්න…', all: 'සියල්ල', date: 'දිනය', qty: 'ප්‍රමාණය', note: 'සටහන', actions: 'ක්‍රියා',
   status: 'තත්ත්වය', name: 'නම', code: 'කේතය', balance: 'ශේෂය', style: 'මෝස්තරය', style_no: 'මෝස්තර අංකය',

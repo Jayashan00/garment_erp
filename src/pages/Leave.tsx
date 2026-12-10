@@ -22,13 +22,13 @@ export default function LeavePage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader help="leave"
         title={t('m_leave')}
         actions={
           edit ? (
             <>
-              <Btn variant="ghost" onClick={() => { setErr(''); setHf({ date: today(), name: '', type: 'public' }); }}><Plus size={16} />{t('lv_add_holiday')}</Btn>
-              <Btn onClick={() => { setErr(''); setLf({ empId: '', from: today(), to: today(), type: 'casual', reason: '' }); }}><Plus size={16} />{t('lv_request')}</Btn>
+              <Btn variant="ghost" onClick={() => { setErr(''); setHf({ date: today(), name: '', type: 'public' }); }}><Plus size={19} />{t('lv_add_holiday')}</Btn>
+              <Btn onClick={() => { setErr(''); setLf({ empId: '', from: today(), to: today(), type: 'casual', reason: '' }); }}><Plus size={19} />{t('lv_request')}</Btn>
             </>
           ) : <Badge>{t('view_only')}</Badge>
         }
@@ -48,8 +48,8 @@ export default function LeavePage() {
             {
               h: '', r: (l) => edit && l.status === 'pending' ? (
                 <div className="flex gap-1.5">
-                  <Btn small variant="soft" onClick={() => s.update('leaves', l.id, { status: 'approved' })}><Check size={13} />{t('lv_approve')}</Btn>
-                  <Btn small variant="danger" onClick={() => s.update('leaves', l.id, { status: 'rejected' })}><X size={13} />{t('lv_reject')}</Btn>
+                  <Btn small variant="soft" onClick={() => s.update('leaves', l.id, { status: 'approved' })}><Check size={15} />{t('lv_approve')}</Btn>
+                  <Btn small variant="danger" onClick={() => s.update('leaves', l.id, { status: 'rejected' })}><X size={15} />{t('lv_reject')}</Btn>
                 </div>
               ) : null,
             },
@@ -62,7 +62,7 @@ export default function LeavePage() {
             { h: t('date'), r: (h) => <b className="text-ink-900">{h.date}</b> },
             { h: t('name'), r: (h) => h.name },
             { h: t('type'), r: (h) => <Badge tone={h.type === 'poya' ? 'amber' : 'blue'}>{t(('lv_' + h.type) as K)}</Badge> },
-            { h: '', r: (h) => (edit ? <Btn small variant="danger" onClick={() => confirm(t('confirm_delete')) && s.remove('holidays', h.id)} aria-label={t('delete')}><Trash2 size={13} /></Btn> : null) },
+            { h: '', r: (h) => (edit ? <Btn small variant="danger" onClick={() => confirm(t('confirm_delete')) && s.remove('holidays', h.id)} ><Trash2 size={15} />{t('delete')}</Btn> : null) },
           ]}
         />
       )}

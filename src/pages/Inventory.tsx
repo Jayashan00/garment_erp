@@ -68,14 +68,13 @@ export default function Inventory({ kind }: { kind: Kind }) {
   };
 
   const cols: Col<(typeof rows)[number]>[] = [
-    { h: t('code'), r: (r) => <span className="font-mono text-xs text-stone-500">{r.it.code}</span> },
     {
       h: t('name'),
       r: (r) => (
         <div>
-          <p className="font-semibold text-ink-900">{r.it.name}</p>
-          <p className="text-xs text-stone-500">
-            {kind === 'fabric' ? `${r.it.color} · ${r.it.widthIn}" · ${r.it.supplier}` : r.it.category}
+          <p className="font-bold text-ink-900">{r.it.name}</p>
+          <p className="text-sm text-stone-600">
+            {r.it.code} · {kind === 'fabric' ? `${r.it.color} · ${r.it.widthIn}"` : r.it.category}
           </p>
         </div>
       ),
@@ -94,18 +93,18 @@ export default function Inventory({ kind }: { kind: Kind }) {
     { h: t('status'), r: (r) => <Badge tone={r.lvl === 'ok' ? 'green' : r.lvl === 'low' ? 'amber' : 'red'}>{t(('inv_' + r.lvl) as K)}</Badge> },
     { h: t('value'), right: true, r: (r) => money(Math.max(0, r.st.qty) * r.it.costPerUnit) },
     {
-      h: t('actions'),
+      h: '',
       r: (r) => (
-        <div className="flex gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {edit && (
             <>
-              <Btn small variant="soft" onClick={() => openTxn(r.it, 'in')}><ArrowDownToLine size={13} />{t('inv_receive')}</Btn>
-              <Btn small variant="ghost" onClick={() => openTxn(r.it, 'out')}><ArrowUpFromLine size={13} />{t('inv_issue')}</Btn>
-              <Btn small variant="ghost" onClick={() => openTxn(r.it, 'adjust')} aria-label={t('inv_adjust')}><SlidersHorizontal size={13} /></Btn>
-              <Btn small variant="ghost" onClick={() => { setErr(''); setItemM(r.it); }} aria-label={t('edit')}><Pencil size={13} /></Btn>
+              <Btn small variant="soft" onClick={() => openTxn(r.it, 'in')}><ArrowDownToLine size={15} />{t('inv_receive')}</Btn>
+              <Btn small variant="ghost" onClick={() => openTxn(r.it, 'out')}><ArrowUpFromLine size={15} />{t('inv_issue')}</Btn>
+              <Btn small variant="ghost" onClick={() => openTxn(r.it, 'adjust')} ><SlidersHorizontal size={15} />{t('inv_adjust')}</Btn>
+              <Btn small variant="ghost" onClick={() => { setErr(''); setItemM(r.it); }} ><Pencil size={15} />{t('edit')}</Btn>
             </>
           )}
-          <Btn small variant="ghost" onClick={() => setHist(r.it)}><History size={13} />{t('history')}</Btn>
+          <Btn small variant="ghost" onClick={() => setHist(r.it)}><History size={15} />{t('history')}</Btn>
         </div>
       ),
     },
@@ -126,10 +125,10 @@ export default function Inventory({ kind }: { kind: Kind }) {
 
   return (
     <>
-      <PageHeader
+      <PageHeader help={kind === 'fabric' ? 'fabric' : 'accessories'}
         title={t(kind === 'fabric' ? 'm_fabric' : 'm_accessories')}
         sub={t(kind === 'fabric' ? 'inv_sub_fabric' : 'inv_sub_acc')}
-        actions={edit ? <Btn onClick={() => { setErr(''); setItemM({ unit: UNITS[kind][0] }); }}><Plus size={16} />{t(kind === 'fabric' ? 'inv_add_fabric' : 'inv_add_acc')}</Btn> : <Badge>{t('view_only')}</Badge>}
+        actions={edit ? <Btn onClick={() => { setErr(''); setItemM({ unit: UNITS[kind][0] }); }}><Plus size={19} />{t(kind === 'fabric' ? 'inv_add_fabric' : 'inv_add_acc')}</Btn> : <Badge>{t('view_only')}</Badge>}
       />
       <StatGrid>
         <Stat label={t('inv_items')} value={all.length} />

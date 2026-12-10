@@ -16,6 +16,8 @@ interface Store extends DB {
   settings: Settings;
   userId: string | null;
   lang: Lang;
+  showHelp: boolean;
+  setShowHelp: (v: boolean) => void;
   add: (k: Coll, item: any) => string;
   update: (k: Coll, id: string, patch: any) => void;
   remove: (k: Coll, id: string) => void;
@@ -35,6 +37,8 @@ export const useStore = create<Store>()(
       settings: defaultSettings,
       userId: null,
       lang: 'en',
+      showHelp: true,
+      setShowHelp: (showHelp) => set({ showHelp }),
       add: (k, item) => {
         const id = item.id || uid();
         set((s) => ({ [k]: [...(s[k] as any[]), { ...item, id }] }) as any);

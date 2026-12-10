@@ -46,12 +46,12 @@ export function LangSwitch({ dark }: { dark?: boolean }) {
   const lang = useStore((s) => s.lang);
   const setLang = useStore((s) => s.setLang);
   return (
-    <div className={cx('flex rounded-lg p-0.5', dark ? 'bg-white/10' : 'bg-stone-200/70')}>
+    <div className={cx('flex rounded-xl p-1', dark ? 'bg-white/10' : 'bg-stone-200/70')}>
       {LANGS.map((l) => (
         <button
           key={l.id} onClick={() => setLang(l.id)}
           className={cx(
-            'rounded-md px-2.5 py-1 text-xs font-bold transition',
+            'min-h-[2.25rem] rounded-lg px-3 py-1 text-sm font-bold transition',
             lang === l.id ? 'bg-white text-ink-900 shadow-sm' : dark ? 'text-white/70' : 'text-stone-600',
           )}
         >
@@ -77,11 +77,11 @@ export default function Layout() {
   useEffect(() => setOpen(false), [loc.pathname]);
 
   return (
-    <div className="min-h-screen lg:pl-64">
+    <div className="min-h-screen lg:pl-72">
       {open && <div className="fixed inset-0 z-30 bg-black/40 lg:hidden" onClick={() => setOpen(false)} />}
       <aside
         className={cx(
-          'no-print fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-ink-900 text-white transition-transform lg:translate-x-0',
+          'no-print fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col bg-ink-900 text-white transition-transform lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -98,15 +98,15 @@ export default function Layout() {
             if (!items.length) return null;
             return (
               <div key={g.group} className="mt-3">
-                <p className="px-3 pb-1 text-[11px] font-semibold text-white/40">{t(g.group)}</p>
+                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wide text-white/50">{t(g.group)}</p>
                 {items.map((i) => (
                   <NavLink
                     key={i.to} to={i.to} end={i.to === '/'}
                     className={({ isActive }) =>
-                      cx('flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition', isActive ? 'bg-brand-500 text-white' : 'text-white/80 hover:bg-white/10')
+                      cx('flex min-h-[2.9rem] items-center gap-3 rounded-xl px-3 py-2.5 text-base font-semibold transition', isActive ? 'bg-brand-500 text-white' : 'text-white/90 hover:bg-white/10')
                     }
                   >
-                    <i.icon size={17} />
+                    <i.icon size={20} />
                     {t(('m_' + i.m) as K)}
                   </NavLink>
                 ))}
@@ -117,7 +117,7 @@ export default function Layout() {
         <div className="border-t border-white/10 p-3">
           <p className="truncate text-sm font-semibold">{user.name}</p>
           <p className="text-xs text-white/60">{t(('role_' + user.role) as K)}</p>
-          <button onClick={s.logout} className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold hover:bg-white/20">
+          <button onClick={s.logout} className="mt-2 flex min-h-[2.75rem] w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-base font-bold hover:bg-white/20">
             <LogOut size={15} /> {t('logout')}
           </button>
         </div>
@@ -125,8 +125,7 @@ export default function Layout() {
 
       <header className="no-print sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-stone-200 bg-paper/95 px-3 py-2.5 backdrop-blur sm:px-6">
         <div className="flex items-center gap-2">
-          <button onClick={() => setOpen(true)} className="rounded-lg p-2 text-ink-900 hover:bg-stone-200 lg:hidden" aria-label="Menu"><Menu size={20} /></button>
-          <p className="truncate text-sm font-bold text-ink-900 lg:hidden">{t('app_name')}</p>
+          <button onClick={() => setOpen(true)} data-menu className="flex min-h-[2.75rem] items-center gap-2 rounded-xl bg-ink-900 px-3.5 text-base font-bold text-white lg:hidden"><Menu size={20} />{t('menu')}</button>
         </div>
         <div className="flex items-center gap-3">
           <LangSwitch />
@@ -137,7 +136,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl p-3 pb-16 sm:p-6">
+      <main className="mx-auto max-w-7xl p-4 pb-20 sm:p-6 lg:p-8">
         <Outlet />
       </main>
     </div>

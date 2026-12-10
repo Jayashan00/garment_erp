@@ -49,7 +49,7 @@ export default function Reports() {
 
   return (
     <>
-      <PageHeader title={t('m_reports')} actions={<Btn variant="ghost" onClick={csv}><Download size={16} />{t('export_csv')}</Btn>} />
+      <PageHeader help="reports" title={t('m_reports')} actions={<Btn variant="ghost" onClick={csv}><Download size={19} />{t('export_csv')}</Btn>} />
       <Tabs
         tabs={[{ id: 'tracker', label: t('rep_tracker') }, { id: 'fabric', label: t('rep_fabric') }, { id: 'stock', label: t('rep_stock') }]}
         value={tab} onChange={setTab}
@@ -87,9 +87,7 @@ export default function Reports() {
         <Table
           rows={stockRows} empty={t('no_data')}
           cols={[
-            { h: t('type'), r: (r) => r.kind },
-            { h: t('code'), r: (r) => <span className="font-mono text-xs text-stone-500">{r.code}</span> },
-            { h: t('name'), r: (r) => <span className="font-semibold text-ink-900">{r.name}</span> },
+            { h: t('name'), r: (r) => <div><p className="font-bold text-ink-900">{r.name}</p><p className="text-sm text-stone-600">{r.code} · {r.kind}</p></div> },
             { h: t('inv_total_in'), right: true, r: (r) => q(r.st.inQ) },
             { h: t('inv_total_issued'), right: true, r: (r) => q(r.st.outQ - r.st.retQ) },
             { h: t('in_stock'), right: true, r: (r) => <b>{q(r.st.qty)} {r.unit}</b> },

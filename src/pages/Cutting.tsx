@@ -64,9 +64,9 @@ export default function Cutting() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader help="cutting"
         title={t('m_cutting')} sub={t('sub_cutting')}
-        actions={edit ? <Btn onClick={openNew}><Plus size={16} />{t('cut_new')}</Btn> : <Badge>{t('view_only')}</Badge>}
+        actions={edit ? <Btn onClick={openNew}><Plus size={19} />{t('cut_new')}</Btn> : <Badge>{t('view_only')}</Badge>}
       />
       <Tabs tabs={[{ id: 'orders', label: t('cut_orders') }, { id: 'send', label: t('cut_send') }]} value={tab} onChange={setTab} />
 
@@ -83,9 +83,7 @@ export default function Cutting() {
           <Table
             rows={[...s.cuts].sort((a, b) => b.no.localeCompare(a.no))} empty={t('no_data')}
             cols={[
-              { h: t('cut_no'), r: (c) => <span className="font-mono text-xs font-bold text-ink-900">{c.no}</span> },
-              { h: t('date'), r: (c) => c.date },
-              { h: t('style'), r: (c) => <span className="font-semibold text-ink-900">{style(c.styleId)?.styleNo} · {style(c.styleId)?.name}</span> },
+              { h: t('style'), r: (c) => <div><p className="font-extrabold text-ink-900">{t('style_no')} {style(c.styleId)?.styleNo} · {style(c.styleId)?.name}</p><p className="text-sm text-stone-600">{c.no} · {c.date}</p></div> },
               { h: t('fabric'), r: (c) => `${fab(c.fabricId)?.name || ''} · ${fab(c.fabricId)?.color || ''}` },
               { h: t('issued'), right: true, r: (c) => <div><p>{q(c.fabricIssued)} {fab(c.fabricId)?.unit}</p><p className="text-xs text-stone-500">{q(c.rollsIssued)} {t('rolls')}</p></div> },
               { h: t('cut_marker'), right: true, r: (c) => <div><p>{q(c.markerLength)} {fab(c.fabricId)?.unit} × {c.piecesPerMarker} {t('pcs')}</p><p className="text-xs text-stone-500">{c.plies} {t('cut_plies')}</p></div> },
@@ -103,8 +101,8 @@ export default function Cutting() {
               {
                 h: '', r: (c) => edit ? (
                   <div className="flex gap-1.5">
-                    <Btn small variant="ghost" onClick={() => { setErr(''); setIsNew(false); setF(c); }} aria-label={t('edit')}><Pencil size={13} /></Btn>
-                    <Btn small variant="danger" onClick={() => confirm(t('confirm_delete')) && s.removeCut(c.id)} aria-label={t('delete')}><Trash2 size={13} /></Btn>
+                    <Btn small variant="ghost" onClick={() => { setErr(''); setIsNew(false); setF(c); }} ><Pencil size={15} />{t('edit')}</Btn>
+                    <Btn small variant="danger" onClick={() => confirm(t('confirm_delete')) && s.removeCut(c.id)} ><Trash2 size={15} />{t('delete')}</Btn>
                   </div>
                 ) : null,
               },

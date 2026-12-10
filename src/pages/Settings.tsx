@@ -16,7 +16,7 @@ export default function SettingsPage() {
 
   return (
     <>
-      <PageHeader title={t('m_settings')} actions={!edit ? <Badge>{t('view_only')}</Badge> : undefined} />
+      <PageHeader help="settings" title={t('m_settings')} actions={!edit ? <Badge>{t('view_only')}</Badge> : undefined} />
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title={t('set_company')}>
           <Field label={t('set_company')}><Input value={f.company} disabled={!edit} onChange={(e) => set({ company: e.target.value })} /></Field>

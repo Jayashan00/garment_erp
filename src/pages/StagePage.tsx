@@ -7,7 +7,7 @@ export default function StagePage({ stage }: { stage: Exclude<Stage, 'cutting'> 
   const t = useT();
   return (
     <>
-      <PageHeader title={t(('m_' + stage) as K)} sub={t(('sub_' + stage) as K)} />
+      <PageHeader help={stage} title={t(('m_' + stage) as K)} sub={t(('sub_' + stage) as K)} />
       <StageBoard stage={stage} />
     </>
   );

@@ -1,6 +1,15 @@
 const en = {
   app_name: 'Garment ERP',
   // common
+  menu: 'Menu',
+  help_title: 'How this page works',
+  help_show: 'Show help',
+  help_hide: 'Hide',
+  d_flow: 'Where everything is right now',
+  d_quick: 'What do you want to do?',
+  qa_receive_fabric: 'Receive fabric',
+  qa_line_output: 'Enter line output',
+  qa_attendance: 'Mark attendance',
   add: 'Add', edit: 'Edit', delete: 'Delete', save: 'Save', cancel: 'Cancel', confirm: 'Confirm', view: 'View',
   search: 'Search…', select: 'Select…', all: 'All', date: 'Date', qty: 'Quantity', note: 'Note', actions: 'Actions',
   status: 'Status', name: 'Name', code: 'Code', balance: 'Balance', style: 'Style', style_no: 'Style No.',

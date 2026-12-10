@@ -90,15 +90,15 @@ export default function StageBoard({ stage }: { stage: Stage }) {
           {!pend.length && <p className="text-sm text-stone-500">{t('sb_no_incoming')}</p>}
           <ul className="divide-y divide-stone-100">
             {pend.map((m) => (
-              <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+              <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-base">
                 <div>
                   <p className="font-semibold text-ink-900">{label(m.styleId)}</p>
-                  <p className="text-xs text-stone-500">{m.date} · {t(('st_' + m.from) as K)} · {m.by}{m.line ? ` · ${m.line}` : ''}</p>
+                  <p className="text-sm text-stone-600">{m.date} · {t(('st_' + m.from) as K)} · {m.by}{m.line ? ` · ${m.line}` : ''}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="font-bold">{q(m.qty)} {t('pcs')}</span>
                   {canReceive ? (
-                    <Btn small onClick={() => setConf({ m, qty: m.qty })}><Check size={13} />{t('sb_confirm')}</Btn>
+                    <Btn small onClick={() => setConf({ m, qty: m.qty })}><Check size={15} />{t('sb_confirm')}</Btn>
                   ) : (
                     <Badge tone="amber">{t('pending')}</Badge>
                   )}
@@ -109,7 +109,7 @@ export default function StageBoard({ stage }: { stage: Stage }) {
         </Card>
       )}
 
-      <h3 className="mb-2 text-sm font-bold text-ink-900">{t('sb_by_style')}</h3>
+      <h3 className="mb-3 text-lg font-extrabold text-ink-900">{t('sb_by_style')}</h3>
       <Table
         rows={rows} empty={t('no_data')}
         cols={[
@@ -121,7 +121,7 @@ export default function StageBoard({ stage }: { stage: Stage }) {
           { h: t('balance'), right: true, r: (r) => <b className={r.bal > 0 ? 'text-ink-900' : 'text-stone-400'}>{q(r.bal)}</b> },
           {
             h: '', r: (r) =>
-              canSend && r.bal > 0 && stage !== 'store' ? <Btn small variant="soft" onClick={() => openSend(r.st.id)}><Send size={12} />{t('sent')}</Btn> : null,
+              canSend && r.bal > 0 && stage !== 'store' ? <Btn small variant="soft" onClick={() => openSend(r.st.id)}><Send size={15} />{nxt ? t('sb_send_to', { stage: t(('st_' + nxt) as K) }) : ''}</Btn> : null,
           },
         ]}
       />
@@ -129,7 +129,7 @@ export default function StageBoard({ stage }: { stage: Stage }) {
 
       {stage !== 'store' && (
         <>
-          <h3 className="mb-2 mt-5 text-sm font-bold text-ink-900">{stage === 'line' ? t('sb_daily_output') : t('sb_log')}</h3>
+          <h3 className="mb-3 mt-8 text-lg font-extrabold text-ink-900">{stage === 'line' ? t('sb_daily_output') : t('sb_log')}</h3>
           <Table
             rows={log} empty={t('no_data')}
             cols={[

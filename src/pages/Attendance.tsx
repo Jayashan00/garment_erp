@@ -71,10 +71,10 @@ export default function AttendancePage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader help="attendance"
         title={t('m_attendance')}
         sub={hol ? `${t('att_holiday')}: ${hol.name}` : `${now.toTimeString().slice(0, 5)} · ${t('att_live')}`}
-        actions={edit ? <Btn onClick={() => { setTerm(true); setPhase('idle'); setMsg(''); }}><Fingerprint size={16} />{t('att_terminal')}</Btn> : <Badge>{t('view_only')}</Badge>}
+        actions={edit ? <Btn onClick={() => { setTerm(true); setPhase('idle'); setMsg(''); }}><Fingerprint size={19} />{t('att_terminal')}</Btn> : <Badge>{t('view_only')}</Badge>}
       />
       <StatGrid>
         <Stat label={t('att_present')} value={`${presentN} / ${rows.length}`} tone="green" />
@@ -94,7 +94,7 @@ export default function AttendancePage() {
           { h: t('att_earned'), right: true, r: (r) => (r.earn ? <b className="text-ink-900">{money(r.earn.total)}</b> : '') },
           { h: t('status'), r: (r) => <Badge tone={STATUS[r.status].tone}>{t(STATUS[r.status].k)}</Badge> },
           { h: t('att_source'), r: (r) => (r.a ? t(r.a.source === 'fingerprint' ? 'att_fingerprint' : 'att_manual') : '') },
-          { h: '', r: (r) => (edit ? <Btn small variant="ghost" onClick={() => setMan({ e: r.e, id: r.a?.id, in: r.a?.in || '08:00', out: r.a?.out || '' })} aria-label={t('edit')}><Pencil size={13} /></Btn> : null) },
+          { h: '', r: (r) => (edit ? <Btn small variant="ghost" onClick={() => setMan({ e: r.e, id: r.a?.id, in: r.a?.in || '08:00', out: r.a?.out || '' })} ><Pencil size={15} />{t('edit')}</Btn> : null) },
         ]}
       />
 
@@ -111,7 +111,7 @@ export default function AttendancePage() {
               {s.employees.filter((e) => e.active).map((e) => <option key={e.id} value={e.id}>{e.fingerId} · {e.name}</option>)}
             </Select>
           </Field>
-          <Btn className="mt-3 w-full" disabled={!empId || phase === 'scanning'} onClick={scan}><Fingerprint size={16} />{t('att_scan')}</Btn>
+          <Btn className="mt-3 w-full" disabled={!empId || phase === 'scanning'} onClick={scan}><Fingerprint size={19} />{t('att_scan')}</Btn>
           <p className="mt-3 text-center text-xs text-stone-500">{t('att_scan_hint')}</p>
         </div>
       </Modal>

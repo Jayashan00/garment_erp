@@ -26,7 +26,7 @@ export default function Costing() {
 
   return (
     <>
-      <PageHeader title={t('m_costing')} sub={t('cos_note')} actions={!edit ? <Badge>{t('view_only')}</Badge> : undefined} />
+      <PageHeader help="costing" title={t('m_costing')} sub={t('cos_note')} actions={!edit ? <Badge>{t('view_only')}</Badge> : undefined} />
       <StatGrid>
         <Stat label={t('m_styles')} value={rows.length} />
         <Stat label={t('del_total_delivered')} value={`${q(sum(rows, (r) => r.delivered))} ${t('pcs')}`} />
@@ -54,7 +54,7 @@ export default function Costing() {
           { h: t('cos_sell'), right: true, r: (r) => <b className="text-ink-900">{money(r.c.sell)}</b> },
           { h: t('cos_profit_pc'), right: true, r: (r) => money(r.c.profit) },
           { h: t('cos_total_profit'), right: true, r: (r) => <div><p className="font-semibold text-emerald-700">{money(r.delivered * r.c.profit)}</p><p className="text-xs text-stone-500">{q(r.delivered)} {t('pcs')}</p></div> },
-          { h: '', r: (r) => (edit ? <Btn small variant="ghost" onClick={() => setF(r.st)}><Pencil size={13} />{t('edit')}</Btn> : null) },
+          { h: '', r: (r) => (edit ? <Btn small variant="ghost" onClick={() => setF(r.st)}><Pencil size={15} />{t('edit')}</Btn> : null) },
         ]}
       />
 

@@ -56,7 +56,7 @@ export default function Login() {
               </Field>
             </div>
             <ErrorMsg>{err}</ErrorMsg>
-            <Btn className="mt-4 w-full" onClick={submit}>{t('sign_in')} <ArrowRight size={16} /></Btn>
+            <Btn className="mt-4 w-full" onClick={submit}>{t('sign_in')} <ArrowRight size={19} /></Btn>
           </div>
 
           <p className="mb-2 mt-6 text-sm font-bold text-ink-900">{t('login_pick')}</p>

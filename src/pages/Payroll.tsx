@@ -36,12 +36,12 @@ export default function Payroll() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader help="payroll"
         title={t('m_payroll')} sub={month === today().slice(0, 7) ? t('pay_live_note') : undefined}
         actions={
           <>
-            <Btn variant="ghost" onClick={csv}><Download size={16} />{t('export_csv')}</Btn>
-            {edit && <Btn onClick={() => { setErr(''); setAdv({ empId: '', date: today(), amount: 0, note: '' }); }}><Plus size={16} />{t('pay_add_advance')}</Btn>}
+            <Btn variant="ghost" onClick={csv}><Download size={19} />{t('export_csv')}</Btn>
+            {edit && <Btn onClick={() => { setErr(''); setAdv({ empId: '', date: today(), amount: 0, note: '' }); }}><Plus size={19} />{t('pay_add_advance')}</Btn>}
           </>
         }
       />
@@ -67,7 +67,7 @@ export default function Payroll() {
             { h: t('pay_epf_emp'), right: true, r: ({ p }) => money(p.epf) },
             { h: t('pay_advances'), right: true, r: ({ p }) => money(p.adv) },
             { h: t('pay_net'), right: true, r: ({ p }) => <b className="text-emerald-700">{money(p.net)}</b> },
-            { h: '', r: ({ e }) => <Btn small variant="soft" onClick={() => setSlip(e)}><FileText size={13} />{t('pay_slip')}</Btn> },
+            { h: '', r: ({ e }) => <Btn small variant="soft" onClick={() => setSlip(e)}><FileText size={15} />{t('pay_slip')}</Btn> },
           ]}
         />
       ) : (

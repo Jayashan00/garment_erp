@@ -87,9 +87,9 @@ export default function Styles() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader help="styles"
         title={t('m_styles')} sub={t('sty_one_design')}
-        actions={edit ? <Btn onClick={() => open(blank())}><Plus size={16} />{t('sty_add')}</Btn> : <Badge>{t('sty_no_perm')}</Badge>}
+        actions={edit ? <Btn onClick={() => open(blank())}><Plus size={19} />{t('sty_add')}</Btn> : <Badge>{t('sty_no_perm')}</Badge>}
       />
       <Input placeholder={t('search')} value={search} onChange={(e) => setSearch(e.target.value)} className="mb-4 sm:max-w-xs" />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -116,7 +116,7 @@ export default function Styles() {
                 <p className="mt-1 text-xs text-stone-500">{st.colors.join(', ')} · {st.sizes.join(' / ')}</p>
                 <div className="mt-3 flex gap-2">
                   <Btn small variant="soft" className="flex-1" onClick={() => setDetail(st)}>{t('sty_tracker')}</Btn>
-                  {edit && <Btn small variant="ghost" onClick={() => open(st)}><Pencil size={13} />{t('edit')}</Btn>}
+                  {edit && <Btn small variant="ghost" onClick={() => open(st)}><Pencil size={15} />{t('edit')}</Btn>}
                 </div>
               </div>
             </div>
@@ -164,7 +164,7 @@ export default function Styles() {
               {form.photos.map((p, i) => (
                 <div key={i} className="relative">
                   <img src={p} alt="" className="h-20 w-20 rounded-lg border border-stone-200 object-cover" />
-                  <button onClick={() => setForm({ ...form, photos: form.photos.filter((_, j) => j !== i) })} className="absolute -right-1.5 -top-1.5 rounded-full bg-ink-900 p-0.5 text-white" aria-label={t('delete')}><X size={12} /></button>
+                  <button onClick={() => setForm({ ...form, photos: form.photos.filter((_, j) => j !== i) })} className="absolute -right-1.5 -top-1.5 rounded-full bg-ink-900 p-0.5 text-white" aria-label={t('delete')}><X size={15} /></button>
                 </div>
               ))}
               <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-stone-300 text-stone-400 hover:border-brand-500 hover:text-brand-500">
@@ -186,7 +186,7 @@ export default function Styles() {
                   <Btn variant="ghost" onClick={() => setForm({ ...form, bom: form.bom.filter((_, j) => j !== i) })} aria-label={t('delete')}><X size={14} /></Btn>
                 </div>
               ))}
-              <Btn small variant="ghost" onClick={() => setForm({ ...form, bom: [...form.bom, { accessoryId: '', qty: 1 }] })}><Plus size={13} />{t('sty_add_bom')}</Btn>
+              <Btn small variant="ghost" onClick={() => setForm({ ...form, bom: [...form.bom, { accessoryId: '', qty: 1 }] })}><Plus size={15} />{t('sty_add_bom')}</Btn>
             </div>
           </>
         )}

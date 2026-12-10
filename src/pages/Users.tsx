@@ -27,9 +27,9 @@ export default function UsersPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader help="users"
         title={t('m_users')} sub={t('usr_demo_note')}
-        actions={edit ? <Btn onClick={() => { setErr(''); setF({ role: 'line_supervisor', active: true }); }}><Plus size={16} />{t('usr_add')}</Btn> : <Badge>{t('view_only')}</Badge>}
+        actions={edit ? <Btn onClick={() => { setErr(''); setF({ role: 'line_supervisor', active: true }); }}><Plus size={19} />{t('usr_add')}</Btn> : <Badge>{t('view_only')}</Badge>}
       />
       <Table
         rows={s.users} empty={t('no_data')}
@@ -38,16 +38,16 @@ export default function UsersPage() {
           { h: t('username'), r: (u) => <span className="font-mono text-xs">{u.username}</span> },
           { h: t('role'), r: (u) => <Badge tone="blue">{t(('role_' + u.role) as K)}</Badge> },
           { h: t('status'), r: (u) => <Badge tone={u.active ? 'green' : 'gray'}>{t(u.active ? 'active' : 'inactive')}</Badge> },
-          { h: '', r: (u) => (edit ? <Btn small variant="ghost" onClick={() => { setErr(''); setF(u); }}><Pencil size={13} />{t('edit')}</Btn> : null) },
+          { h: '', r: (u) => (edit ? <Btn small variant="ghost" onClick={() => { setErr(''); setF(u); }}><Pencil size={15} />{t('edit')}</Btn> : null) },
         ]}
       />
 
-      <h3 className="mb-1 mt-6 text-sm font-bold text-ink-900">{t('usr_matrix')}</h3>
+      <h3 className="mb-1 mt-8 text-lg font-extrabold text-ink-900">{t('usr_matrix')}</h3>
       <p className="mb-2 flex flex-wrap items-center gap-3 text-xs text-stone-500">
-        <span className="flex items-center gap-1"><Eye size={13} /> {t('usr_can_view')}</span>
-        <span className="flex items-center gap-1 text-brand-600"><PencilLine size={13} /> {t('usr_can_edit')}</span>
+        <span className="flex items-center gap-1"><Eye size={15} /> {t('usr_can_view')}</span>
+        <span className="flex items-center gap-1 text-brand-600"><PencilLine size={15} /> {t('usr_can_edit')}</span>
       </p>
-      <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+      <div className="w-full max-w-[calc(100vw-2rem)] overflow-x-auto rounded-2xl border border-stone-200 bg-white lg:max-w-none">
         <table className="min-w-full text-xs">
           <thead>
             <tr className="bg-stone-50 text-stone-500">

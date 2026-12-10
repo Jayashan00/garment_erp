@@ -28,9 +28,9 @@ export default function Employees() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader help="employees"
         title={t('m_employees')}
-        actions={edit ? <Btn onClick={() => { setErr(''); setF({ payType: 'daily', active: true, joinDate: today(), empNo: 'E' + String(s.employees.length + 1).padStart(3, '0') }); }}><Plus size={16} />{t('emp_add')}</Btn> : <Badge>{t('view_only')}</Badge>}
+        actions={edit ? <Btn onClick={() => { setErr(''); setF({ payType: 'daily', active: true, joinDate: today(), empNo: 'E' + String(s.employees.length + 1).padStart(3, '0') }); }}><Plus size={19} />{t('emp_add')}</Btn> : <Badge>{t('view_only')}</Badge>}
       />
       <StatGrid>
         <Stat label={t('emp_count')} value={s.employees.filter((e) => e.active).length} />
@@ -42,8 +42,7 @@ export default function Employees() {
       <Table
         rows={rows} empty={t('no_data')}
         cols={[
-          { h: t('emp_no'), r: (e) => <span className="font-mono text-xs text-stone-500">{e.empNo}</span> },
-          { h: t('name'), r: (e) => <div><p className="font-semibold text-ink-900">{e.name}</p><p className="text-xs text-stone-500">{e.designation}</p></div> },
+          { h: t('name'), r: (e) => <div><p className="font-bold text-ink-900">{e.name}</p><p className="text-sm text-stone-600">{e.empNo} · {e.designation}</p></div> },
           { h: t('department'), r: (e) => e.department },
           { h: t('emp_pay_type'), r: (e) => <Badge tone={e.payType === 'daily' ? 'blue' : 'gray'}>{t(e.payType === 'daily' ? 'emp_daily' : 'emp_monthly')}</Badge> },
           { h: t('emp_rate'), right: true, r: (e) => money(e.rate) },
@@ -51,7 +50,7 @@ export default function Employees() {
           { h: t('phone'), r: (e) => e.phone },
           { h: t('emp_join'), r: (e) => e.joinDate },
           { h: t('status'), r: (e) => <Badge tone={e.active ? 'green' : 'gray'}>{t(e.active ? 'active' : 'inactive')}</Badge> },
-          { h: '', r: (e) => (edit ? <Btn small variant="ghost" onClick={() => { setErr(''); setF(e); }}><Pencil size={13} />{t('edit')}</Btn> : null) },
+          { h: '', r: (e) => (edit ? <Btn small variant="ghost" onClick={() => { setErr(''); setF(e); }}><Pencil size={15} />{t('edit')}</Btn> : null) },
         ]}
       />
 
