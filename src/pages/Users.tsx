@@ -18,6 +18,7 @@ export default function UsersPage() {
     if (!f) return;
     const username = (f.username || '').trim().toLowerCase();
     if (!f.name || !username) return setErr(t('required_err'));
+    if (s.users.some((u) => u.username === username && u.id !== f.id)) return setErr(t('usr_dup'));
     const data = { role: 'line_supervisor', active: true, ...f, username };
     if (f.id) s.update('users', f.id, data);
     else s.add('users', data);

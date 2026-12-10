@@ -11,8 +11,10 @@ input, select, textarea { font-size: 16px; } /* stops iOS zoom on focus */
 .scan-line { animation: scan 1.2s ease-in-out infinite; }
 
 @media print {
+  html, body { height: 100%; overflow: hidden; background: #fff !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body * { visibility: hidden !important; }
   .print-area, .print-area * { visibility: visible !important; }
-  .print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 24px; }
+  .print-area { position: fixed; left: 0; top: 0; width: 100%; padding: 24px; background: #fff; }
   .no-print { display: none !important; }
 }

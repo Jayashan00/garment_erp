@@ -129,8 +129,9 @@ const en = {
   rep_tracker: 'Style tracker', rep_fabric: 'Fabric consumption', rep_stock: 'Stock', rep_wastage_pct: 'Wastage %',
 
   // users
+  usr_dup: 'This username is already used.',
   usr_add: 'Add user', usr_matrix: 'Who can see and change what', usr_can_view: 'Can view', usr_can_edit: 'Can add / change',
-  usr_demo_note: 'Store Keeper, Cutting Manager, Production Manager and Owner can see everything. Other roles see only their own area.',
+  usr_demo_note: 'The Owner sees everything. Store Keeper, Cutting Manager and Production Manager see all stores, production, delivery and reports, but not HR, payroll or costing. Other roles see only their own area.',
 
   // settings
   set_company: 'Company name', set_payroll_rules: 'Working hours and payroll rules', set_work_hours: 'Normal hours per day',

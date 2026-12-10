@@ -12,10 +12,19 @@ export const ROLES: Role[] = [
   'finishing_officer', 'delivery_officer', 'hr_officer', 'accountant',
 ];
 
-/** These roles can SEE every module. Everyone else sees only the modules listed in VIEW. */
-const FULL_VIEW: Role[] = ['owner', 'store_keeper', 'cutting_manager', 'production_manager'];
+/** The owner sees every module. */
+const FULL_VIEW: Role[] = ['owner'];
+
+/** Stores, production, delivery and reports – but not salaries, HR or costing. */
+const OPERATIONS: Module[] = [
+  'dashboard', 'fabric', 'accessories', 'styles', 'cutting', 'line', 'finishing', 'packing',
+  'store', 'delivery', 'reports',
+];
 
 const VIEW: Partial<Record<Role, Module[]>> = {
+  store_keeper: OPERATIONS,
+  cutting_manager: OPERATIONS,
+  production_manager: OPERATIONS,
   line_supervisor: ['dashboard', 'styles', 'line'],
   finishing_officer: ['dashboard', 'styles', 'finishing', 'packing', 'store'],
   delivery_officer: ['dashboard', 'store', 'delivery'],

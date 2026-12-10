@@ -31,9 +31,9 @@ Password for every user: `demo` (or just tap a role card on the login page).
 | Username   | Role                         | Access |
 |------------|------------------------------|--------|
 | owner      | Super Admin (Owner)          | Sees and changes everything |
-| stores     | Store Keeper                 | Sees everything; changes fabric, accessories, store, delivery |
-| cutting    | Cutting Manager              | Sees everything; changes styles, cutting |
-| production | Production Manager           | Sees everything; changes styles, cutting, line, finishing, packing |
+| stores     | Store Keeper                 | Sees stores, production, delivery, reports (no HR, payroll, costing); changes fabric, accessories, store, delivery |
+| cutting    | Cutting Manager              | Same view; changes styles, cutting |
+| production | Production Manager           | Same view; changes styles, cutting, line, finishing, packing |
 | line1      | Line Supervisor              | Line only (+ styles view) |
 | finishing  | Finishing & Packing Officer  | Finishing, packing (+ store view) |
 | delivery   | Delivery Officer             | Delivery (+ store view) |
