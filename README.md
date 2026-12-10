@@ -1,0 +1,75 @@
+# Garment ERP – frontend
+
+Garment factory management system (Sri Lanka): fabric and accessory stores, styles, cutting,
+production line, finishing, packing, finished goods store, delivery, costing, attendance,
+leave, payroll and role-based access. English, Sinhala and Tamil. Mobile responsive.
+
+This is the **frontend only**. All data is demo data saved in the browser (localStorage),
+so it runs on Vercel without a server. The backend comes next.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Deploy to Vercel
+
+1. Push this folder to a GitHub repository.
+2. In Vercel: **Add New → Project →** import the repository.
+3. Vercel detects Vite automatically (build `npm run build`, output `dist`). Click **Deploy**.
+
+Or from the terminal: `npx vercel` (preview) / `npx vercel --prod`.
+
+`vercel.json` already rewrites every URL to `index.html`, so page refreshes work.
+
+## Demo logins
+
+Password for every user: `demo` (or just tap a role card on the login page).
+
+| Username   | Role                         | Access |
+|------------|------------------------------|--------|
+| owner      | Super Admin (Owner)          | Sees and changes everything |
+| stores     | Store Keeper                 | Sees everything; changes fabric, accessories, store, delivery |
+| cutting    | Cutting Manager              | Sees everything; changes styles, cutting |
+| production | Production Manager           | Sees everything; changes styles, cutting, line, finishing, packing |
+| line1      | Line Supervisor              | Line only (+ styles view) |
+| finishing  | Finishing & Packing Officer  | Finishing, packing (+ store view) |
+| delivery   | Delivery Officer             | Delivery (+ store view) |
+| hr         | HR Officer                   | Employees, attendance, leave, payroll |
+| accounts   | Accountant                   | Costing, payroll view, delivery view, reports |
+
+Change who can do what in `src/lib/perm.ts`.
+
+## How the flow works
+
+1. **Fabric store** – receive rolls (qty in yards or metres, where it came from, invoice no.). Stock, low stock and out of stock are shown per fabric.
+2. **Styles** – one style number = one design, with photos, colours, sizes, length/width, fabric per piece and accessories per piece. Only permitted roles can create style numbers.
+3. **Cutting** – a cut order issues fabric from the store automatically. Enter marker length, pieces per marker and plies; the system works out cut quantity, fabric used, wastage and actual fabric per piece. Unused fabric goes back to the store.
+4. **Line → Finishing → Packing → Store** – each stage sends pieces to the next. The receiving stage confirms the count, so a shortage (200 cut, 198 received) is flagged. Balance at each stage = received − sent − rejects. The line page is the daily output record.
+5. **Delivery** – delivery notes per shop; store balance per style after each delivery. Printable.
+6. **Costing** – fabric + accessories + labour + overhead + other = cost; profit % gives the selling price.
+7. **HR** – fingerprint terminal (simulated), check in / out, OT, live wages earned today, leave, holidays, advances, payroll with EPF/ETF and printable pay slips.
+
+## Where things are
+
+```
+src/
+  types.ts          data model (this is the shape the backend API should return)
+  store.ts          the only data layer – swap add/update/remove for API calls later
+  seed.ts           demo data
+  lib/calc.ts       stock, stage balance, costing, attendance and payroll formulas
+  lib/perm.ts       roles and permissions
+  i18n/             en.ts, si.ts, ta.ts – all screen text
+  components/       layout, UI kit, StageBoard (shared by line/finishing/packing/store)
+  pages/            one file per screen
+```
+
+## Notes for the backend phase
+
+- Real login and passwords (the demo accepts `demo` for everyone).
+- Fingerprint machine integration (e.g. push attendance logs from the device to the API).
+- Photos should go to file storage instead of the browser.
+- Payroll rules (OT rate, EPF/ETF %, working hours) are in Settings; confirm them with the client's accountant.
+- Only fixed-date public holidays are pre-loaded. Add Poya days and other holidays for the year on the Leave & holidays page.
