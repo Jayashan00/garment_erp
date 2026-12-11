@@ -3,6 +3,16 @@ import type en from './en';
 const si: Record<keyof typeof en, string> = {
   app_name: 'ගාමන්ට් ERP',
   // common
+  m_activity: 'ක්‍රියාකාරකම් ලේඛනය',
+  log_sub: 'පද්ධතියේ සෑම සටහනක්ම: කවුද, කවදාද, කුමක්ද කළේ.',
+  log_time: 'දිනය සහ වේලාව',
+  log_area: 'අංශය',
+  log_action: 'ක්‍රියාව',
+  log_add: 'එකතු කළා',
+  log_update: 'වෙනස් කළා',
+  log_delete: 'මැකුවා',
+  sty_needed: 'කැපූ කෑලි සඳහා අවශ්‍ය',
+  sty_to_issue: 'තව නිකුත් කළ යුතු',
   menu: 'මෙනුව',
   help_title: 'මෙම පිටුව වැඩ කරන ආකාරය',
   help_show: 'උදව් පෙන්වන්න',

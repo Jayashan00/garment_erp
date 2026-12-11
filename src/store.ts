@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { CutOrder, DB, Lang, Settings } from './types';
+import type { CutOrder, DB, Lang, LogEntry, Settings } from './types';
+import { describe } from './lib/log';
 import { cutTxns } from './lib/calc';
 import { uid } from './lib/util';
 import { defaultSettings, makeSeed } from './seed';
@@ -30,6 +31,14 @@ interface Store extends DB {
   reset: () => void;
 }
 
+/** Builds the activity-log line for a change, stamped with the signed-in user and the time. */
+function logOf(s: Store, k: Coll, item: any, mode: 'add' | 'update' | 'delete', patch?: any): LogEntry[] {
+  if (k === 'logs') return [];
+  const u = s.users.find((x) => x.id === s.userId);
+  const d = u && describe(k, item, s, mode, patch);
+  return u && d ? [...s.logs.slice(-1999), { id: uid(), at: new Date().toISOString(), user: u.name, role: u.role, ...d }] : s.logs;
+}
+
 export const useStore = create<Store>()(
   persist(
     (set, get) => ({
@@ -41,16 +50,27 @@ export const useStore = create<Store>()(
       setShowHelp: (showHelp) => set({ showHelp }),
       add: (k, item) => {
         const id = item.id || uid();
-        set((s) => ({ [k]: [...(s[k] as any[]), { ...item, id }] }) as any);
+        set((s) => ({ [k]: [...(s[k] as any[]), { ...item, id }], logs: logOf(s, k, { ...item, id }, 'add') }) as any);
         return id;
       },
       update: (k, id, patch) =>
-        set((s) => ({ [k]: (s[k] as any[]).map((x) => (x.id === id ? { ...x, ...patch } : x)) }) as any),
-      remove: (k, id) => set((s) => ({ [k]: (s[k] as any[]).filter((x) => x.id !== id) }) as any),
+        set((s) => {
+          const cur = (s[k] as any[]).find((x) => x.id === id);
+          return {
+            [k]: (s[k] as any[]).map((x) => (x.id === id ? { ...x, ...patch } : x)),
+            logs: cur ? logOf(s, k, { ...cur, ...patch }, 'update', patch) : s.logs,
+          } as any;
+        }),
+      remove: (k, id) =>
+        set((s) => {
+          const cur = (s[k] as any[]).find((x) => x.id === id);
+          return { [k]: (s[k] as any[]).filter((x) => x.id !== id), logs: cur ? logOf(s, k, cur, 'delete') : s.logs } as any;
+        }),
       saveCut: (c) =>
         set((s) => ({
           cuts: s.cuts.some((x) => x.id === c.id) ? s.cuts.map((x) => (x.id === c.id ? c : x)) : [...s.cuts, c],
           txns: [...s.txns.filter((t) => !(t.auto && t.ref === c.no)), ...cutTxns(c)],
+          logs: logOf(s, 'cuts', c, s.cuts.some((x) => x.id === c.id) ? 'update' : 'add'),
         })),
       removeCut: (id) => {
         const c = get().cuts.find((x) => x.id === id);
@@ -58,6 +78,7 @@ export const useStore = create<Store>()(
         set((s) => ({
           cuts: s.cuts.filter((x) => x.id !== id),
           txns: s.txns.filter((t) => !(t.auto && t.ref === c.no)),
+          logs: logOf(s, 'cuts', c, 'delete'),
         }));
       },
       login: (id) => set({ userId: id }),

@@ -63,7 +63,7 @@ export default function StageBoard({ stage }: { stage: Stage }) {
     if (!rej) return;
     if (!rej.styleId || !rej.qty) return setErr(t('required_err'));
     if (rej.qty > balOf(rej.styleId)) return setErr(t('sb_exceeds'));
-    s.add('rejects', { ...rej, stage });
+    s.add('rejects', { ...rej, stage, by: user.name });
     setRej(null);
   };
   const withBal = rows.filter((r) => r.bal > 0);
@@ -145,7 +145,7 @@ export default function StageBoard({ stage }: { stage: Stage }) {
                   : <Badge tone="green">{q(r.m.received)} · {t('sb_matched')}</Badge>,
               },
               { h: t('sb_bal_after'), right: true, r: (r) => q(r.after) },
-              { h: t('by'), r: (r) => r.m.by },
+              { h: t('by'), r: (r) => <div><p>{r.m.by}</p>{r.m.receivedBy && <p className="text-sm text-stone-600">{t('received')}: {r.m.receivedBy}</p>}</div> },
               {
                 h: '', r: (r) =>
                   edit && r.m.received == null ? <Btn small variant="danger" onClick={() => confirm(t('confirm_delete')) && s.remove('moves', r.m.id)}>{t('delete')}</Btn> : null,
@@ -203,7 +203,7 @@ export default function StageBoard({ stage }: { stage: Stage }) {
       {/* Confirm receipt */}
       <Modal
         open={!!conf} onClose={() => setConf(null)} title={t('sb_confirm')}
-        footer={<><Btn variant="ghost" onClick={() => setConf(null)}>{t('cancel')}</Btn><Btn onClick={() => { if (conf) { s.update('moves', conf.m.id, { received: conf.qty }); setConf(null); } }}>{t('confirm')}</Btn></>}
+        footer={<><Btn variant="ghost" onClick={() => setConf(null)}>{t('cancel')}</Btn><Btn onClick={() => { if (conf) { s.update('moves', conf.m.id, { received: conf.qty, receivedBy: user.name }); setConf(null); } }}>{t('confirm')}</Btn></>}
       >
         {conf && (
           <>

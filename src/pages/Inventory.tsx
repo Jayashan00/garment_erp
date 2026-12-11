@@ -234,7 +234,8 @@ export default function Inventory({ kind }: { kind: Kind }) {
             { h: t('balance'), right: true, r: (r) => <b>{q(r.bal)}</b> },
             { h: t('style'), r: (r) => s.styles.find((st) => st.id === r.x.styleId)?.styleNo || '' },
             { h: t('details'), r: (r) => [r.x.ref, r.x.source, r.x.note].filter(Boolean).join(' · ') },
-            { h: t('by'), r: (r) => r.x.by },
+            { h: t('by'), r: (r) => { const u = s.users.find((x) => x.name === r.x.by); return <div><p>{r.x.by}</p>{u && <p className="text-sm text-stone-600">{t(('role_' + u.role) as K)}</p>}</div>; } },
+            { h: '', r: (r) => (edit && !r.x.auto ? <Btn small variant="danger" onClick={() => confirm(t('confirm_delete')) && s.remove('txns', r.x.id)}>{t('delete')}</Btn> : null) },
           ]}
         />
       </Modal>

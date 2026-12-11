@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   BarChart3, Boxes, CalendarDays, Calculator, ClipboardCheck, Fingerprint, Home, LogOut, Menu,
-  Package, Ruler, Scissors, Settings as Cog, Shirt, Truck, UserCog, Users, Wallet, Warehouse, Factory, Tag,
+  History, Package, Ruler, Scissors, Settings as Cog, Shirt, Truck, UserCog, Users, Wallet, Warehouse, Factory, Tag,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useStore } from '../store';
@@ -37,6 +37,7 @@ export const NAV: { group: K; items: { m: Module; to: string; icon: LucideIcon }
   ] },
   { group: 'g_admin', items: [
     { m: 'reports', to: '/reports', icon: BarChart3 },
+    { m: 'activity', to: '/activity', icon: History },
     { m: 'users', to: '/users', icon: UserCog },
     { m: 'settings', to: '/settings', icon: Cog },
   ] },

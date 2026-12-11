@@ -1,6 +1,16 @@
 const en = {
   app_name: 'Garment ERP',
   // common
+  m_activity: 'Activity log',
+  log_sub: 'Every entry in the system: who did it, when, and what.',
+  log_time: 'Date & time',
+  log_area: 'Section',
+  log_action: 'Action',
+  log_add: 'Added',
+  log_update: 'Changed',
+  log_delete: 'Deleted',
+  sty_needed: 'Needed for cut pieces',
+  sty_to_issue: 'Still to issue',
   menu: 'Menu',
   help_title: 'How this page works',
   help_show: 'Show help',

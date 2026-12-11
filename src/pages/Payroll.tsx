@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Download, FileText, Plus, Printer } from 'lucide-react';
 import { useStore } from '../store';
 import { useT } from '../i18n';
-import { useCan, useNow } from '../hooks';
+import { useCan, useNow, useUser } from '../hooks';
 import { payroll } from '../lib/calc';
 import { downloadCsv, money, sum, today } from '../lib/util';
 import type { Employee } from '../types';
@@ -12,6 +12,7 @@ export default function Payroll() {
   const s = useStore();
   const t = useT();
   const edit = useCan('payroll');
+  const user = useUser();
   const now = useNow();
   const [month, setMonth] = useState(today().slice(0, 7));
   const [tab, setTab] = useState<'payroll' | 'advances'>('payroll');
@@ -78,6 +79,7 @@ export default function Payroll() {
             { h: t('name'), r: (a) => <span className="font-semibold text-ink-900">{emp(a.empId)?.name}</span> },
             { h: t('amount'), right: true, r: (a) => <b>{money(a.amount)}</b> },
             { h: t('note'), r: (a) => a.note },
+            { h: t('by'), r: (a) => a.by || '' },
             { h: '', r: (a) => (edit ? <Btn small variant="danger" onClick={() => confirm(t('confirm_delete')) && s.remove('advances', a.id)}>{t('delete')}</Btn> : null) },
           ]}
         />
@@ -116,7 +118,7 @@ export default function Payroll() {
 
       <Modal
         open={!!adv} onClose={() => setAdv(null)} title={t('pay_add_advance')}
-        footer={<><Btn variant="ghost" onClick={() => setAdv(null)}>{t('cancel')}</Btn><Btn onClick={() => { if (!adv?.empId || !adv.amount) return setErr(t('required_err')); s.add('advances', adv); setAdv(null); setTab('advances'); }}>{t('save')}</Btn></>}
+        footer={<><Btn variant="ghost" onClick={() => setAdv(null)}>{t('cancel')}</Btn><Btn onClick={() => { if (!adv?.empId || !adv.amount) return setErr(t('required_err')); s.add('advances', { ...adv, by: user.name }); setAdv(null); setTab('advances'); }}>{t('save')}</Btn></>}
       >
         {adv && (
           <Grid>

@@ -17,6 +17,7 @@ import LeavePage from './pages/Leave';
 import Payroll from './pages/Payroll';
 import Reports from './pages/Reports';
 import UsersPage from './pages/Users';
+import Activity from './pages/Activity';
 import SettingsPage from './pages/Settings';
 
 function Guard({ m, children }: { m: Module; children: ReactNode }) {
@@ -50,6 +51,7 @@ export default function App() {
         <Route path="/leave" element={g('leave', <LeavePage />)} />
         <Route path="/payroll" element={g('payroll', <Payroll />)} />
         <Route path="/reports" element={g('reports', <Reports />)} />
+        <Route path="/activity" element={g('activity', <Activity />)} />
         <Route path="/users" element={g('users', <UsersPage />)} />
         <Route path="/settings" element={g('settings', <SettingsPage />)} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,4 +1,5 @@
-import type { Attendance, CutOrder, DB, Settings } from './types';
+import type { Attendance, CutOrder, DB, LogEntry, Settings } from './types';
+import { describe } from './lib/log';
 import { cutTxns } from './lib/calc';
 import { daysAgo, today } from './lib/util';
 
@@ -42,7 +43,7 @@ export function makeSeed(): DB {
     );
   }
 
-  return {
+  const db: Omit<DB, 'logs'> = {
     users: [
       { id: 'u1', name: 'Nimal Perera', username: 'owner', role: 'owner', active: true },
       { id: 'u2', name: 'Kamal Silva', username: 'stores', role: 'store_keeper', active: true },
@@ -115,8 +116,8 @@ export function makeSeed(): DB {
       { id: 'm13', date: daysAgo(1), styleId: 's2', from: 'packing', to: 'store', qty: 40, received: null, by: 'Fathima Rizna' },
     ],
     rejects: [
-      { id: 'r1', date: daysAgo(9), styleId: 's1', stage: 'line', qty: 4, reason: 'Stitching defect' },
-      { id: 'r2', date: daysAgo(6), styleId: 's1', stage: 'finishing', qty: 3, reason: 'Stain' },
+      { id: 'r1', date: daysAgo(9), styleId: 's1', stage: 'line', qty: 4, reason: 'Stitching defect', by: 'Tharshini Rajan' },
+      { id: 'r2', date: daysAgo(6), styleId: 's1', stage: 'finishing', qty: 3, reason: 'Stain', by: 'Fathima Rizna' },
     ],
     customers: [
       { id: 'k1', name: 'Kotuwa Kade', location: 'Colombo Fort', phone: '011 234 5678' },
@@ -126,8 +127,8 @@ export function makeSeed(): DB {
       { id: 'k5', name: 'Jaffna Style Mart', location: 'Jaffna', phone: '021 222 7788' },
     ],
     deliveries: [
-      { id: 'd1', no: 'DN-0001', date: daysAgo(4), styleId: 's1', customerId: 'k1', qty: 100, vehicle: 'WP CAB-4521', driver: 'Rajendran Kumar', status: 'delivered' },
-      { id: 'd2', no: 'DN-0002', date: daysAgo(2), styleId: 's1', customerId: 'k2', qty: 40, vehicle: 'WP CAB-4521', driver: 'Rajendran Kumar', status: 'dispatched' },
+      { id: 'd1', no: 'DN-0001', date: daysAgo(4), styleId: 's1', customerId: 'k1', qty: 100, vehicle: 'WP CAB-4521', driver: 'Rajendran Kumar', status: 'delivered', by: 'Kamal Silva' },
+      { id: 'd2', no: 'DN-0002', date: daysAgo(2), styleId: 's1', customerId: 'k2', qty: 40, vehicle: 'WP CAB-4521', driver: 'Rajendran Kumar', status: 'dispatched', by: 'Kamal Silva' },
     ],
     employees: [
       { id: 'e1', empNo: 'E001', name: 'Chamari Dilrukshi', designation: 'Machine Operator', department: 'Sewing', payType: 'daily', rate: 1800, phone: '077 123 4501', joinDate: `${y - 3}-03-01`, fingerId: '101', active: true },
@@ -155,6 +156,28 @@ export function makeSeed(): DB {
       { id: 'h4', date: `${y}-05-01`, name: 'May Day', type: 'public' },
       { id: 'h5', date: `${y}-12-25`, name: 'Christmas Day', type: 'public' },
     ],
-    advances: [{ id: 'v1', empId: 'e6', date: daysAgo(5), amount: 5000, note: 'Salary advance' }],
+    advances: [{ id: 'v1', empId: 'e6', date: daysAgo(5), amount: 5000, note: 'Salary advance', by: 'Anusha Kumari' }],
   };
+
+  // Activity log for the demo entries above, so the "who did it" page is not empty.
+  const logs: LogEntry[] = [];
+  const push = (by: string | undefined, date: string, time: string, k: keyof DB, item: any, mode: 'add' | 'update' = 'add', patch?: any) => {
+    const u = db.users.find((x) => x.name === by);
+    const d = u && describe(k, item, db, mode, patch);
+    if (u && d) logs.push({ id: 'g' + logs.length, at: new Date(`${date}T${time}:00`).toISOString(), user: u.name, role: u.role, ...d });
+  };
+  db.txns.filter((t) => !t.auto).forEach((t) => push(t.by, t.date, '09:10', 'txns', t));
+  db.styles.forEach((s) => push(s.createdBy, s.createdAt, '10:00', 'styles', s));
+  db.cuts.forEach((c) => push(c.by, c.date, '11:30', 'cuts', c));
+  db.moves.forEach((m) => {
+    push(m.by, m.date, '16:30', 'moves', m);
+    const receiver = { line: 'Tharshini Rajan', finishing: 'Fathima Rizna', packing: 'Fathima Rizna', store: 'Kamal Silva', cutting: '' }[m.to];
+    if (m.received != null) { m.receivedBy = receiver; push(receiver, m.date, '16:50', 'moves', m, 'update', { received: m.received }); }
+  });
+  db.rejects.forEach((r) => push(r.by, r.date, '15:00', 'rejects', r));
+  db.deliveries.forEach((d) => push(d.by, d.date, '08:40', 'deliveries', d));
+  db.advances.forEach((a) => push(a.by, a.date, '12:15', 'advances', a));
+  logs.sort((a, b) => a.at.localeCompare(b.at));
+
+  return { ...db, logs };
 }

@@ -45,13 +45,13 @@ export type Stage = 'cutting' | 'line' | 'finishing' | 'packing' | 'store';
 /** Pieces sent from one stage to the next. `received` is confirmed by the receiving stage. */
 export interface Move {
   id: string; date: string; styleId: string; from: Stage; to: Stage;
-  qty: number; received: number | null; line?: string; note?: string; by: string;
+  qty: number; received: number | null; receivedBy?: string; line?: string; note?: string; by: string;
 }
-export interface Reject { id: string; date: string; styleId: string; stage: Stage; qty: number; reason: string }
+export interface Reject { id: string; date: string; styleId: string; stage: Stage; qty: number; reason: string; by?: string }
 export interface Customer { id: string; name: string; location: string; phone: string }
 export interface Delivery {
   id: string; no: string; date: string; styleId: string; customerId: string; qty: number;
-  vehicle: string; driver: string; status: 'dispatched' | 'delivered';
+  vehicle: string; driver: string; status: 'dispatched' | 'delivered'; by?: string;
 }
 export interface Employee {
   id: string; empNo: string; name: string; designation: string; department: string;
@@ -62,10 +62,12 @@ export interface Attendance { id: string; empId: string; date: string; in: strin
 export interface Leave {
   id: string; empId: string; from: string; to: string;
   type: 'annual' | 'casual' | 'sick' | 'nopay'; reason: string;
-  status: 'pending' | 'approved' | 'rejected';
+  status: 'pending' | 'approved' | 'rejected'; decidedBy?: string;
 }
 export interface Holiday { id: string; date: string; name: string; type: 'public' | 'poya' | 'mercantile' | 'company' }
-export interface Advance { id: string; empId: string; date: string; amount: number; note: string }
+export interface Advance { id: string; empId: string; date: string; amount: number; note: string; by?: string }
+/** One line of the activity log: who did what, and when. */
+export interface LogEntry { id: string; at: string; user: string; role: Role; area: string; action: string; detail: string }
 export interface Settings {
   company: string; workHours: number; breakMins: number; otMultiplier: number;
   epfEmp: number; epfCo: number; etf: number;
@@ -76,4 +78,5 @@ export interface DB {
   styles: Style[]; cuts: CutOrder[]; moves: Move[]; rejects: Reject[];
   customers: Customer[]; deliveries: Delivery[]; employees: Employee[];
   attendance: Attendance[]; leaves: Leave[]; holidays: Holiday[]; advances: Advance[];
+  logs: LogEntry[];
 }

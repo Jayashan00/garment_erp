@@ -233,10 +233,17 @@ export default function Styles() {
                   {detail.bom.map((b, i) => {
                     const a = s.accessories.find((x) => x.id === b.accessoryId);
                     if (!a) return null;
+                    const need = sum(dCuts, (c) => c.cutQty) * b.qty;
+                    const given = sum(s.txns.filter((x) => x.kind === 'accessory' && x.itemId === a.id && x.styleId === detail.id && x.type === 'out'), (x) => x.qty);
                     return (
-                      <li key={i} className="flex justify-between py-1.5">
-                        <span>{a.name} × {b.qty} {a.unit}</span>
-                        <span className="text-stone-500">{t('in_stock')}: <b className="text-ink-900">{q(stock(s.txns, 'accessory', a.id).qty)} {a.unit}</b></span>
+                      <li key={i} className="py-2.5">
+                        <p className="font-bold text-ink-900">{a.name} <span className="font-normal text-stone-600">× {b.qty} {a.unit}</span></p>
+                        <p className="mt-0.5 flex flex-wrap gap-x-4 text-sm text-stone-600">
+                          <span>{t('sty_needed')}: <b className="text-ink-900">{q(need)}</b></span>
+                          <span>{t('issued')}: <b className="text-ink-900">{q(given)}</b></span>
+                          <span>{t('sty_to_issue')}: <b className={need - given > 0 ? 'text-red-700' : 'text-emerald-700'}>{q(Math.max(0, need - given))}</b></span>
+                          <span>{t('in_stock')}: <b className="text-ink-900">{q(stock(s.txns, 'accessory', a.id).qty)} {a.unit}</b></span>
+                        </p>
                       </li>
                     );
                   })}

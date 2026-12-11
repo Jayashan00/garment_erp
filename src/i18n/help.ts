@@ -84,6 +84,11 @@ export const HELP: Record<Lang, Record<Module, string[]>> = {
       '"Fabric consumption" shows fabric used and wasted for each style.',
       'Press "Export CSV" to open a report in Excel.',
     ],
+    activity: [
+      'Every entry is listed here with the name and role of the person who made it.',
+      'Choose a person or a section at the top to see only those entries.',
+      'Use this page to check who received stock, who sent pieces and who confirmed them.',
+    ],
     users: [
       'Press "Add user" to give a staff member a login.',
       'The role decides which pages that person can see.',
@@ -177,6 +182,11 @@ export const HELP: Record<Lang, Record<Module, string[]>> = {
       '"රෙදි පරිභෝජනය" මගින් මෝස්තරයකට භාවිත වූ සහ අපතේ ගිය රෙදි පෙනේ.',
       'වාර්තාවක් Excel වල විවෘත කිරීමට "CSV බාගන්න" ඔබන්න.',
     ],
+    activity: [
+      'සෑම සටහනක්ම එය කළ පුද්ගලයාගේ නම සහ භූමිකාව සමඟ මෙහි ඇත.',
+      'එක් පුද්ගලයෙකුගේ හෝ අංශයක සටහන් පමණක් බැලීමට ඉහළින් තෝරන්න.',
+      'තොග ලබාගත්තේ කවුද, කෑලි යැව්වේ කවුද, තහවුරු කළේ කවුද යන්න මෙතැනින් පරීක්ෂා කරන්න.',
+    ],
     users: [
       'කාර්ය මණ්ඩල සාමාජිකයෙකුට login එකක් දීමට "පරිශීලකයෙකු එකතු කරන්න" ඔබන්න.',
       'ඒ අයට පෙනෙන පිටු තීරණය වන්නේ භූමිකාව අනුවය.',
@@ -269,6 +279,11 @@ export const HELP: Record<Lang, Record<Module, string[]>> = {
       '"ஸ்டைல் கண்காணிப்பு" ஒவ்வொரு ஸ்டைலின் துண்டுகள் எங்கே உள்ளன என்பதைக் காட்டும்.',
       '"துணி பயன்பாடு" ஒவ்வொரு ஸ்டைலுக்கும் பயன்படுத்திய மற்றும் வீணான துணியைக் காட்டும்.',
       'அறிக்கையை Excel இல் திறக்க "CSV பதிவிறக்கு" அழுத்தவும்.',
+    ],
+    activity: [
+      'ஒவ்வொரு பதிவும் அதைச் செய்தவரின் பெயர் மற்றும் பதவியுடன் இங்கே உள்ளது.',
+      'ஒருவரின் அல்லது ஒரு பிரிவின் பதிவுகளை மட்டும் பார்க்க மேலே தேர்ந்தெடுக்கவும்.',
+      'இருப்பைப் பெற்றவர் யார், துண்டுகளை அனுப்பியவர் யார், உறுதிப்படுத்தியவர் யார் என்பதை இங்கே சரிபார்க்கவும்.',
     ],
     users: [
       'ஊழியருக்கு உள்நுழைவு வழங்க "பயனரைச் சேர்" அழுத்தவும்.',

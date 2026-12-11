@@ -29,7 +29,7 @@ export default function Delivery() {
     if (!f.styleId || !f.customerId || !f.qty) return setErr(t('required_err'));
     if (f.qty > balOf(f.styleId)) return setErr(t('sb_exceeds'));
     const n = Math.max(0, ...s.deliveries.map((d) => parseInt(d.no.replace(/\D/g, '')) || 0)) + 1;
-    s.add('deliveries', { ...f, no: 'DN-' + String(n).padStart(4, '0'), status: 'dispatched' });
+    s.add('deliveries', { ...f, no: 'DN-' + String(n).padStart(4, '0'), status: 'dispatched', by: user.name });
     setF(null);
   };
   const saveCust = () => {
@@ -72,12 +72,14 @@ export default function Delivery() {
             { h: t('del_deliver_to'), r: (d) => <div><p className="font-medium">{customer(d.customerId)?.name}</p><p className="text-xs text-stone-500">{customer(d.customerId)?.location}</p></div> },
             { h: t('qty'), right: true, r: (d) => <b>{q(d.qty)}</b> },
             { h: t('del_vehicle'), r: (d) => <div><p>{d.vehicle}</p><p className="text-xs text-stone-500">{d.driver}</p></div> },
+            { h: t('by'), r: (d) => d.by || '' },
             { h: t('status'), r: (d) => <Badge tone={d.status === 'delivered' ? 'green' : 'amber'}>{t(d.status === 'delivered' ? 'del_delivered' : 'del_dispatched')}</Badge> },
             {
               h: '', r: (d) => (
                 <div className="flex gap-1.5">
                   {edit && d.status === 'dispatched' && <Btn small variant="soft" onClick={() => s.update('deliveries', d.id, { status: 'delivered' })}><Check size={15} />{t('del_mark')}</Btn>}
                   <Btn small variant="ghost" onClick={() => setNote(d)}><Printer size={15} />{t('print')}</Btn>
+                  {edit && d.status === 'dispatched' && <Btn small variant="danger" onClick={() => confirm(t('confirm_delete')) && s.remove('deliveries', d.id)}>{t('delete')}</Btn>}
                 </div>
               ),
             },
@@ -195,7 +197,7 @@ export default function Delivery() {
               <tbody><tr className="border-t border-stone-200"><td className="py-2 font-bold">{style(note.styleId)?.styleNo}</td><td>{style(note.styleId)?.name}</td><td className="text-right font-bold">{q(note.qty)} {t('pcs')}</td></tr></tbody>
             </table>
             <div className="mt-12 grid grid-cols-2 gap-6 text-center text-xs text-stone-500">
-              <p className="border-t border-stone-400 pt-1">{t('del_issued_by')} ({user.name})</p>
+              <p className="border-t border-stone-400 pt-1">{t('del_issued_by')} ({note.by || user.name})</p>
               <p className="border-t border-stone-400 pt-1">{t('del_received_by')}</p>
             </div>
           </div>

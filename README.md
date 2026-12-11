@@ -50,7 +50,8 @@ Change who can do what in `src/lib/perm.ts`.
 4. **Line → Finishing → Packing → Store** – each stage sends pieces to the next. The receiving stage confirms the count, so a shortage (200 cut, 198 received) is flagged. Balance at each stage = received − sent − rejects. The line page is the daily output record.
 5. **Delivery** – delivery notes per shop; store balance per style after each delivery. Printable.
 6. **Costing** – fabric + accessories + labour + overhead + other = cost; profit % gives the selling price.
-7. **HR** – fingerprint terminal (simulated), check in / out, OT, live wages earned today, leave, holidays, advances, payroll with EPF/ETF and printable pay slips.
+7. **Activity log** – every entry is recorded with the name and role of the person who made it and the time. Owner only. Stock history, transfers, delivery notes, leave decisions and advances also show who did them.
+8. **HR** – fingerprint terminal (simulated), check in / out, OT, live wages earned today, leave, holidays, advances, payroll with EPF/ETF and printable pay slips.
 
 ## Where things are
 
@@ -73,3 +74,7 @@ src/
 - Photos should go to file storage instead of the browser.
 - Payroll rules (OT rate, EPF/ETF %, working hours) are in Settings; confirm them with the client's accountant.
 - Only fixed-date public holidays are pre-loaded. Add Poya days and other holidays for the year on the Leave & holidays page.
+
+## User manual
+
+`docs/Garment-ERP-Manual-Sinhala.pdf` – full user manual in Sinhala with screenshots.

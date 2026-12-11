@@ -3,6 +3,16 @@ import type en from './en';
 const ta: Record<keyof typeof en, string> = {
   app_name: 'கார்மென்ட் ERP',
   // common
+  m_activity: 'செயல்பாட்டுப் பதிவு',
+  log_sub: 'கணினியில் உள்ள ஒவ்வொரு பதிவும்: யார், எப்போது, என்ன செய்தார்.',
+  log_time: 'திகதி மற்றும் நேரம்',
+  log_area: 'பிரிவு',
+  log_action: 'செயல்',
+  log_add: 'சேர்த்தார்',
+  log_update: 'மாற்றினார்',
+  log_delete: 'நீக்கினார்',
+  sty_needed: 'வெட்டிய துண்டுகளுக்குத் தேவை',
+  sty_to_issue: 'இன்னும் வழங்க வேண்டியது',
   menu: 'மெனு',
   help_title: 'இந்தப் பக்கம் எப்படி வேலை செய்கிறது',
   help_show: 'உதவியைக் காட்டு',

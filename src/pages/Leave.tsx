@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Plus, Trash2, X } from 'lucide-react';
 import { useStore } from '../store';
 import { useT, type K } from '../i18n';
-import { useCan } from '../hooks';
+import { useCan, useUser } from '../hooks';
 import { today } from '../lib/util';
 import type { Holiday, Leave } from '../types';
 import { Badge, Btn, ErrorMsg, Field, Grid, Input, Modal, PageHeader, Select, Table, Tabs } from '../components/ui';
@@ -14,6 +14,7 @@ export default function LeavePage() {
   const s = useStore();
   const t = useT();
   const edit = useCan('leave');
+  const user = useUser();
   const [tab, setTab] = useState<'leave' | 'holidays'>('leave');
   const [lf, setLf] = useState<Omit<Leave, 'id' | 'status'> | null>(null);
   const [hf, setHf] = useState<Omit<Holiday, 'id'> | null>(null);
@@ -45,11 +46,12 @@ export default function LeavePage() {
             { h: t('type'), r: (l) => t(('lv_' + l.type) as K) },
             { h: t('reason'), r: (l) => l.reason },
             { h: t('status'), r: (l) => <Badge tone={l.status === 'approved' ? 'green' : l.status === 'rejected' ? 'red' : 'amber'}>{t(('lv_' + l.status) as K)}</Badge> },
+            { h: t('by'), r: (l) => l.decidedBy || '' },
             {
               h: '', r: (l) => edit && l.status === 'pending' ? (
                 <div className="flex gap-1.5">
-                  <Btn small variant="soft" onClick={() => s.update('leaves', l.id, { status: 'approved' })}><Check size={15} />{t('lv_approve')}</Btn>
-                  <Btn small variant="danger" onClick={() => s.update('leaves', l.id, { status: 'rejected' })}><X size={15} />{t('lv_reject')}</Btn>
+                  <Btn small variant="soft" onClick={() => s.update('leaves', l.id, { status: 'approved', decidedBy: user.name })}><Check size={15} />{t('lv_approve')}</Btn>
+                  <Btn small variant="danger" onClick={() => s.update('leaves', l.id, { status: 'rejected', decidedBy: user.name })}><X size={15} />{t('lv_reject')}</Btn>
                 </div>
               ) : null,
             },

@@ -3,7 +3,7 @@ import type { Role } from '../types';
 export const MODULES = [
   'dashboard', 'fabric', 'accessories', 'styles', 'cutting', 'line', 'finishing', 'packing',
   'store', 'delivery', 'costing', 'employees', 'attendance', 'leave', 'payroll', 'reports',
-  'users', 'settings',
+  'activity', 'users', 'settings',
 ] as const;
 export type Module = (typeof MODULES)[number];
 
