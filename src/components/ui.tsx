@@ -55,10 +55,12 @@ export function PageHeader({ title, sub, actions, help }: { title: string; sub?:
   return (
     <div className="mb-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">{title}</h1>
-          {sub && <p className="mt-1 text-base text-stone-600">{sub}</p>}
-        </div>
+        {title ? (
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">{title}</h1>
+            {sub && <p className="mt-1 text-base text-stone-600">{sub}</p>}
+          </div>
+        ) : <span />}
         <div className="flex flex-wrap items-center gap-2">
           {steps && !show && (
             <Btn variant="ghost" onClick={() => setShow(true)}><HelpCircle size={18} />{t('help_show')}</Btn>
@@ -67,7 +69,7 @@ export function PageHeader({ title, sub, actions, help }: { title: string; sub?:
         </div>
       </div>
       {steps && show && (
-        <div className="no-print mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-4 sm:p-5">
+        <div className="no-print mt-3 rounded-2xl border border-sky-200 bg-sky-50 p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <p className="flex items-center gap-2 text-base font-bold text-sky-900"><HelpCircle size={20} />{t('help_title')}</p>
             <button onClick={() => setShow(false)} className="rounded-lg px-2.5 py-1 text-sm font-semibold text-sky-800 hover:bg-sky-100">{t('help_hide')}</button>

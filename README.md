@@ -42,6 +42,17 @@ Password for every user: `demo` (or just tap a role card on the login page).
 
 Change who can do what in `src/lib/perm.ts`.
 
+## Role workspaces
+
+Every role opens into its own workspace (`src/lib/roleHome.ts`):
+
+- its own colour, icon and one-line job description;
+- a menu with **My work** first (only the pages that role enters data on, numbered in working order, with red counts of what is waiting) and **View only** for the rest;
+- a home page that starts with **Waiting for you now**: task cards worked out for that role (stock to order, pieces to confirm, pieces to send on, deliveries to mark, leave to decide, and so on);
+- on phones, a bottom bar with that role's main pages.
+
+To change a role's menu order or task list, edit `OWN_ORDER` and `LIST` in `src/lib/roleHome.ts`. To change what a role may see or change, edit `src/lib/perm.ts`.
+
 ## How the flow works
 
 1. **Fabric store** – receive rolls (qty in yards or metres, where it came from, invoice no.). Stock, low stock and out of stock are shown per fabric.

@@ -5,9 +5,9 @@ import type { Module } from '../lib/perm';
 export const HELP: Record<Lang, Record<Module, string[]>> = {
   en: {
     dashboard: [
-      'The numbered boxes show how many pieces are at each stage right now.',
-      'Tap any box or button to open that section.',
-      'Items under "Stock alerts" are running low and should be ordered soon.',
+      'The coloured cards at the top are the things waiting for you now. Tap a card to do that job.',
+      'The buttons below them are your main jobs. Every role has its own buttons.',
+      'In the menu, "My work" lists your pages in the order you work. The red numbers show what is waiting.',
     ],
     fabric: [
       'When fabric arrives, press "Receive" on that fabric and enter the rolls and quantity.',
@@ -103,9 +103,9 @@ export const HELP: Record<Lang, Record<Module, string[]>> = {
 
   si: {
     dashboard: [
-      'අංක සහිත කොටු වලින් දැන් එක් එක් අදියරේ ඇති කෑලි ගණන පෙන්වයි.',
-      'ඕනෑම කොටුවක් හෝ බොත්තමක් ඔබා එම අංශය විවෘත කරන්න.',
-      '"තොග අනතුරු ඇඟවීම්" යටතේ ඇති දෑ අඩු වෙමින් පවතී; ඉක්මනින් ඇණවුම් කරන්න.',
+      'ඉහළ ඇති පාට කාඩ්පත් වලින් දැන් ඔබ කළ යුතු දේ පෙන්වයි. කාඩ්පතක් ඔබා එම වැඩය කරන්න.',
+      'ඊට පහළ ඇති බොත්තම් ඔබගේ ප්‍රධාන වැඩ වේ. සෑම භූමිකාවකටම වෙනම බොත්තම් ඇත.',
+      'මෙනුවේ "මගේ වැඩ" යටතේ ඔබගේ පිටු වැඩ කරන පිළිවෙළට ඇත. රතු අංක වලින් කිරීමට ඇති දේ පෙන්වයි.',
     ],
     fabric: [
       'රෙදි ආ විට එම රෙද්දේ "ලබාගන්න" ඔබා රෝල් ගණන සහ ප්‍රමාණය දමන්න.',
@@ -201,9 +201,9 @@ export const HELP: Record<Lang, Record<Module, string[]>> = {
 
   ta: {
     dashboard: [
-      'எண்ணிடப்பட்ட பெட்டிகள் இப்போது ஒவ்வொரு கட்டத்திலும் உள்ள துண்டுகளின் எண்ணிக்கையைக் காட்டுகின்றன.',
-      'எந்தப் பெட்டியையோ பொத்தானையோ அழுத்தி அந்தப் பிரிவைத் திறக்கவும்.',
-      '"இருப்பு எச்சரிக்கைகள்" கீழ் உள்ளவை குறைந்து வருகின்றன; விரைவில் கொள்வனவு செய்யவும்.',
+      'மேலே உள்ள வண்ண அட்டைகள் இப்போது நீங்கள் செய்ய வேண்டியவற்றைக் காட்டுகின்றன. அட்டையை அழுத்தி அந்த வேலையைச் செய்யவும்.',
+      'அதற்குக் கீழே உள்ள பொத்தான்கள் உங்கள் முக்கிய வேலைகள். ஒவ்வொரு பதவிக்கும் தனிப் பொத்தான்கள் உள்ளன.',
+      'மெனுவில் "என் வேலைகள்" கீழ் உங்கள் பக்கங்கள் வேலை செய்யும் வரிசையில் உள்ளன. சிவப்பு எண்கள் காத்திருப்பவற்றைக் காட்டும்.',
     ],
     fabric: [
       'துணி வந்ததும் அந்தத் துணியில் "பெறு" அழுத்தி ரோல்கள் மற்றும் அளவை இடவும்.',
