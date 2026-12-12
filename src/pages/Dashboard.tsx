@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
-  AlertTriangle, ArrowDownToLine, CheckCircle2, ChevronRight, ClipboardCheck, Factory, Fingerprint, Package,
+  AlertTriangle, ArrowDownToLine, ArrowLeftRight, Building2, CheckCircle2, ChevronRight, ClipboardCheck, Factory, Fingerprint, Package,
   Ruler, Scissors, Shirt, Truck, Wallet, Warehouse, Calculator, BarChart3, Tag, CalendarDays, Users,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -29,6 +29,8 @@ const ACTIONS: { m: Module; k: K; icon: LucideIcon; view?: boolean }[] = [
   { m: 'payroll', k: 'm_payroll', icon: Wallet },
   { m: 'employees', k: 'emp_add', icon: Users },
   { m: 'costing', k: 'm_costing', icon: Calculator },
+  { m: 'outwork', k: 'm_outwork', icon: ArrowLeftRight, view: true },
+  { m: 'suppliers', k: 'm_suppliers', icon: Building2 },
   { m: 'reports', k: 'm_reports', icon: BarChart3, view: true },
 ];
 const TASK_TONE = {
@@ -49,7 +51,7 @@ export default function Dashboard() {
   const look = ROLE_LOOK[role];
   const see = (m: Module) => canView(role, m);
 
-  const tasks = tasksFor(role, s);
+  const tasks = tasksFor(role, s, user.supplierId);
   const actions = ACTIONS.filter((a) => (a.view ? see(a.m) : canEdit(role, a.m))).slice(0, 8);
 
   // Where everything is (only the stages this role may see)

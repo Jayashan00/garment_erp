@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Download } from 'lucide-react';
 import { useStore } from '../store';
 import { useT, type K } from '../i18n';
-import { STAGES, cutWastage, shortage, stageStats, stock, stockLevel } from '../lib/calc';
+import { STAGES, cutWastage, jobStats, shortage, stageStats, stock, stockLevel } from '../lib/calc';
 import { downloadCsv, q, sum } from '../lib/util';
 import { Badge, Btn, PageHeader, Table, Tabs } from '../components/ui';
 
@@ -13,7 +13,8 @@ export default function Reports() {
 
   const tracker = s.styles.map((st) => {
     const b = STAGES.map((x) => stageStats(s, x, st.id));
-    return { st, cut: b[0].inQ, bal: b.map((x) => x.bal), delivered: b[4].outQ, rej: sum(b, (x) => x.rej), short: shortage(s, st.id) };
+    const js = s.outJobs.filter((j) => j.styleId === st.id).map((j) => jobStats(s, j));
+    return { st, cut: b[0].inQ, bal: b.map((x) => x.bal), delivered: b[4].outQ, rej: sum(b, (x) => x.rej) + sum(js, (x) => x.damaged), short: shortage(s, st.id), outside: sum(js, (x) => x.bal) };
   });
   const fabric = s.styles
     .map((st) => {
@@ -32,8 +33,8 @@ export default function Reports() {
   const csv = () => {
     if (tab === 'tracker')
       downloadCsv('style-tracker', [
-        [t('style_no'), t('name'), t('cut_total_cut'), ...STAGES.map((x) => t(('st_' + x) as K)), t('st_delivered'), t('rejects'), t('sb_shortage')],
-        ...tracker.map((r) => [r.st.styleNo, r.st.name, r.cut, ...r.bal, r.delivered, r.rej, r.short]),
+        [t('style_no'), t('name'), t('cut_total_cut'), ...STAGES.map((x) => t(('st_' + x) as K)), t('st_delivered'), t('rejects'), t('sb_shortage'), t('ow_outside')],
+        ...tracker.map((r) => [r.st.styleNo, r.st.name, r.cut, ...r.bal, r.delivered, r.rej, r.short, r.outside]),
       ]);
     else if (tab === 'fabric')
       downloadCsv('fabric-consumption', [
@@ -64,6 +65,7 @@ export default function Reports() {
             { h: t('st_delivered'), right: true, r: (r) => <b className="text-emerald-700">{q(r.delivered)}</b> },
             { h: t('rejects'), right: true, r: (r) => q(r.rej) },
             { h: t('sb_shortage'), right: true, r: (r) => (r.short ? <Badge tone="red">{q(r.short)}</Badge> : '0') },
+            { h: t('ow_outside'), right: true, r: (r) => (r.outside ? <Badge tone="amber">{q(r.outside)}</Badge> : '0') },
           ]}
         />
       )}

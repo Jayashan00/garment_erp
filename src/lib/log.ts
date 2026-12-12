@@ -48,6 +48,15 @@ export function describe(k: Coll, item: any, db: Omit<DB, 'logs'>, mode: Mode, p
     case 'holidays': return out('leave', `${item.date} · ${item.name}`);
     case 'advances': return out('payroll', `${emp(item.empId)} · Rs. ${item.amount}`);
     case 'users': return out('users', `${item.name} · ${item.username}`);
+    case 'suppliers': return out('suppliers', `${item.code} · ${item.name}`);
+    case 'outJobs': {
+      const sp = db.suppliers.find((x) => x.id === item.supplierId);
+      return out('outwork', `${item.no} · ${style(item.styleId)} · ${item.color} · ${item.qty} → ${sp?.name || ''}`, 'ow_given');
+    }
+    case 'outReturns': {
+      const j = db.outJobs.find((x) => x.id === item.jobId);
+      return out('outwork', `${j?.no || ''} · ${j ? style(j.styleId) : ''} · ✓ ${item.good}${item.damaged ? ' · ✗ ' + item.damaged : ''}${item.remark ? ' · ' + item.remark : ''}`, 'ow_completed');
+    }
     default: return null;
   }
 }

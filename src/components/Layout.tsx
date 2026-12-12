@@ -10,8 +10,8 @@ import { cx } from './ui';
 
 /** The owner's full menu, grouped by department. Every other role gets its own menu from menuFor(). */
 const OWNER_NAV: { group: K; items: Module[] }[] = [
-  { group: 'g_inventory', items: ['fabric', 'accessories'] },
-  { group: 'g_production', items: ['styles', 'cutting', 'line', 'finishing', 'packing', 'store'] },
+  { group: 'g_inventory', items: ['fabric', 'accessories', 'suppliers'] },
+  { group: 'g_production', items: ['styles', 'cutting', 'line', 'finishing', 'packing', 'outwork', 'store'] },
   { group: 'g_sales', items: ['delivery', 'costing'] },
   { group: 'g_hr', items: ['employees', 'attendance', 'leave', 'payroll'] },
   { group: 'g_admin', items: ['reports', 'activity', 'users', 'settings'] },

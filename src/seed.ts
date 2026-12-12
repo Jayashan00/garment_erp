@@ -54,12 +54,13 @@ export function makeSeed(): DB {
       { id: 'u7', name: 'Ruwan Bandara', username: 'delivery', role: 'delivery_officer', active: true },
       { id: 'u8', name: 'Anusha Kumari', username: 'hr', role: 'hr_officer', active: true },
       { id: 'u9', name: 'Mohamed Farook', username: 'accounts', role: 'accountant', active: true },
+      { id: 'u10', name: 'Nimali Sewing Centre', username: 'supplier', role: 'supplier', active: true, supplierId: 'p5' },
     ],
     fabrics: [
-      { id: 'f1', code: 'FAB-001', name: 'Cotton Poplin Floral', color: 'Blue', widthIn: 58, unit: 'yd', supplier: 'Pettah Textiles, Colombo', costPerUnit: 480, reorderLevel: 200 },
-      { id: 'f2', code: 'FAB-002', name: 'Linen Blend', color: 'Beige', widthIn: 44, unit: 'yd', supplier: 'Pettah Textiles, Colombo', costPerUnit: 650, reorderLevel: 150 },
-      { id: 'f3', code: 'FAB-003', name: 'Rayon Viscose', color: 'Maroon', widthIn: 60, unit: 'm', supplier: 'Lanka Fabric House, Colombo 11', costPerUnit: 520, reorderLevel: 150 },
-      { id: 'f4', code: 'FAB-004', name: 'Denim 8oz', color: 'Indigo', widthIn: 58, unit: 'yd', supplier: 'Lanka Fabric House, Colombo 11', costPerUnit: 890, reorderLevel: 400 },
+      { id: 'f1', code: 'FAB-001', name: 'Cotton Poplin Floral', color: 'Blue', widthIn: 58, unit: 'yd', supplier: 'Pettah Textiles', costPerUnit: 480, reorderLevel: 200 },
+      { id: 'f2', code: 'FAB-002', name: 'Linen Blend', color: 'Beige', widthIn: 44, unit: 'yd', supplier: 'Pettah Textiles', costPerUnit: 650, reorderLevel: 150 },
+      { id: 'f3', code: 'FAB-003', name: 'Rayon Viscose', color: 'Maroon', widthIn: 60, unit: 'm', supplier: 'Lanka Fabric House', costPerUnit: 520, reorderLevel: 150 },
+      { id: 'f4', code: 'FAB-004', name: 'Denim 8oz', color: 'Indigo', widthIn: 58, unit: 'yd', supplier: 'Lanka Fabric House', costPerUnit: 890, reorderLevel: 400 },
       { id: 'f5', code: 'FAB-005', name: 'Chiffon', color: 'Black', widthIn: 44, unit: 'm', supplier: 'Kandy Fabric Centre', costPerUnit: 450, reorderLevel: 100 },
     ],
     accessories: [
@@ -72,25 +73,25 @@ export function makeSeed(): DB {
       { id: 'x7', code: 'ACC-007', name: 'Polybag 12x16', category: 'Packing', unit: 'pcs', costPerUnit: 6, reorderLevel: 500 },
     ],
     txns: [
-      { id: 't1', kind: 'fabric', itemId: 'f1', type: 'in', qty: 1000, rolls: 10, date: daysAgo(20), ref: 'INV-4471', source: 'Colombo', by: 'Kamal Silva' },
-      { id: 't2', kind: 'fabric', itemId: 'f2', type: 'in', qty: 600, rolls: 6, date: daysAgo(18), ref: 'INV-4480', source: 'Colombo', by: 'Kamal Silva' },
-      { id: 't3', kind: 'fabric', itemId: 'f3', type: 'in', qty: 500, rolls: 5, date: daysAgo(12), ref: 'LFH-2209', source: 'Colombo 11', by: 'Kamal Silva' },
-      { id: 't4', kind: 'fabric', itemId: 'f4', type: 'in', qty: 300, rolls: 3, date: daysAgo(10), ref: 'LFH-2231', source: 'Colombo 11', by: 'Kamal Silva' },
-      { id: 't5', kind: 'fabric', itemId: 'f5', type: 'in', qty: 150, rolls: 2, date: daysAgo(30), ref: 'KFC-118', source: 'Kandy', by: 'Kamal Silva' },
+      { id: 't1', kind: 'fabric', itemId: 'f1', type: 'in', qty: 1000, rolls: 10, rollQtys: [100, 100, 102, 98, 100, 100, 101, 99, 100, 100], date: daysAgo(20), ref: 'INV-4471', source: 'Colombo', supplierId: 'p1', unitPrice: 480, by: 'Kamal Silva' },
+      { id: 't2', kind: 'fabric', itemId: 'f2', type: 'in', qty: 600, rolls: 6, date: daysAgo(18), ref: 'INV-4480', source: 'Colombo', supplierId: 'p1', unitPrice: 650, by: 'Kamal Silva' },
+      { id: 't3', kind: 'fabric', itemId: 'f3', type: 'in', qty: 500, rolls: 5, date: daysAgo(12), ref: 'LFH-2209', source: 'Colombo 11', supplierId: 'p2', unitPrice: 520, by: 'Kamal Silva' },
+      { id: 't4', kind: 'fabric', itemId: 'f4', type: 'in', qty: 300, rolls: 3, date: daysAgo(10), ref: 'LFH-2231', source: 'Colombo 11', supplierId: 'p2', unitPrice: 890, by: 'Kamal Silva' },
+      { id: 't5', kind: 'fabric', itemId: 'f5', type: 'in', qty: 150, rolls: 2, date: daysAgo(30), ref: 'KFC-118', source: 'Kandy', supplierId: 'p3', unitPrice: 450, by: 'Kamal Silva' },
       { id: 't6', kind: 'fabric', itemId: 'f5', type: 'out', qty: 150, rolls: 2, date: daysAgo(22), note: 'Sample order', by: 'Kamal Silva' },
       ...cuts.flatMap(cutTxns),
-      { id: 't10', kind: 'accessory', itemId: 'x1', type: 'in', qty: 1000, date: daysAgo(20), source: 'Colombo', by: 'Kamal Silva' },
+      { id: 't10', kind: 'accessory', itemId: 'x1', type: 'in', qty: 1000, date: daysAgo(20), source: 'Colombo', supplierId: 'p4', by: 'Kamal Silva' },
       { id: 't11', kind: 'accessory', itemId: 'x1', type: 'out', qty: 200, date: daysAgo(12), styleId: 's1', by: 'Kamal Silva' },
-      { id: 't12', kind: 'accessory', itemId: 'x2', type: 'in', qty: 500, date: daysAgo(20), source: 'Colombo', by: 'Kamal Silva' },
+      { id: 't12', kind: 'accessory', itemId: 'x2', type: 'in', qty: 500, date: daysAgo(20), source: 'Colombo', supplierId: 'p4', by: 'Kamal Silva' },
       { id: 't13', kind: 'accessory', itemId: 'x2', type: 'out', qty: 120, date: daysAgo(12), styleId: 's1', by: 'Kamal Silva' },
-      { id: 't14', kind: 'accessory', itemId: 'x3', type: 'in', qty: 5000, date: daysAgo(18), source: 'Colombo', by: 'Kamal Silva' },
+      { id: 't14', kind: 'accessory', itemId: 'x3', type: 'in', qty: 5000, date: daysAgo(18), source: 'Colombo', supplierId: 'p4', by: 'Kamal Silva' },
       { id: 't15', kind: 'accessory', itemId: 'x3', type: 'out', qty: 1280, date: daysAgo(6), styleId: 's2', by: 'Kamal Silva' },
-      { id: 't16', kind: 'accessory', itemId: 'x4', type: 'in', qty: 60, date: daysAgo(25), source: 'Colombo', by: 'Kamal Silva' },
+      { id: 't16', kind: 'accessory', itemId: 'x4', type: 'in', qty: 60, date: daysAgo(25), source: 'Colombo', supplierId: 'p4', by: 'Kamal Silva' },
       { id: 't17', kind: 'accessory', itemId: 'x4', type: 'out', qty: 22, date: daysAgo(8), by: 'Kamal Silva' },
-      { id: 't18', kind: 'accessory', itemId: 'x5', type: 'in', qty: 3000, date: daysAgo(25), source: 'Colombo', by: 'Kamal Silva' },
+      { id: 't18', kind: 'accessory', itemId: 'x5', type: 'in', qty: 3000, date: daysAgo(25), source: 'Colombo', supplierId: 'p4', by: 'Kamal Silva' },
       { id: 't19', kind: 'accessory', itemId: 'x5', type: 'out', qty: 360, date: daysAgo(6), by: 'Kamal Silva' },
-      { id: 't20', kind: 'accessory', itemId: 'x6', type: 'in', qty: 800, date: daysAgo(25), source: 'Colombo', by: 'Kamal Silva' },
-      { id: 't21', kind: 'accessory', itemId: 'x7', type: 'in', qty: 2000, date: daysAgo(25), source: 'Colombo', by: 'Kamal Silva' },
+      { id: 't20', kind: 'accessory', itemId: 'x6', type: 'in', qty: 800, date: daysAgo(25), source: 'Colombo', supplierId: 'p4', by: 'Kamal Silva' },
+      { id: 't21', kind: 'accessory', itemId: 'x7', type: 'in', qty: 2000, date: daysAgo(25), source: 'Colombo', supplierId: 'p4', by: 'Kamal Silva' },
       { id: 't22', kind: 'accessory', itemId: 'x7', type: 'out', qty: 160, date: daysAgo(5), styleId: 's1', by: 'Kamal Silva' },
     ],
     styles: [
@@ -156,6 +157,21 @@ export function makeSeed(): DB {
       { id: 'h4', date: `${y}-05-01`, name: 'May Day', type: 'public' },
       { id: 'h5', date: `${y}-12-25`, name: 'Christmas Day', type: 'public' },
     ],
+    suppliers: [
+      { id: 'p1', code: 'SUP-001', name: 'Pettah Textiles', type: 'fabric', contact: 'Mr. Faizal', phone: '011 243 5566', address: '112 Main Street, Colombo 11', note: '', active: true },
+      { id: 'p2', code: 'SUP-002', name: 'Lanka Fabric House', type: 'fabric', contact: 'Mr. Jayantha', phone: '011 232 7788', address: '45 Keyzer Street, Colombo 11', note: '', active: true },
+      { id: 'p3', code: 'SUP-003', name: 'Kandy Fabric Centre', type: 'fabric', contact: 'Mrs. Kumari', phone: '081 223 4455', address: '18 Colombo Street, Kandy', note: '', active: true },
+      { id: 'p4', code: 'SUP-004', name: 'Colombo Button & Zip Centre', type: 'accessory', contact: 'Mr. Rizvi', phone: '011 244 9900', address: '27 Second Cross Street, Colombo 11', note: '', active: true },
+      { id: 'p5', code: 'SUP-005', name: 'Nimali Sewing Centre', type: 'outwork', contact: 'Mrs. Nimali', phone: '077 456 7812', address: 'Kandy Road, Kadawatha', note: 'Sewing', active: true },
+      { id: 'p6', code: 'SUP-006', name: 'Ruwan Embroidery Works', type: 'outwork', contact: 'Mr. Ruwan', phone: '071 334 2290', address: 'High Level Road, Maharagama', note: 'Embroidery', active: true },
+    ],
+    outJobs: [
+      { id: 'o1', no: 'OW-0001', date: daysAgo(3), supplierId: 'p6', styleId: 's2', color: 'Beige', work: 'Embroidery', fromStage: 'line', toStage: 'line', qty: 20, rate: 45, dueDate: daysAgo(1), remark: 'Pocket logo', by: 'Dilani Jayasinghe' },
+      { id: 'o2', no: 'OW-0002', date: daysAgo(1), supplierId: 'p5', styleId: 's3', color: 'Maroon', work: 'Sewing', fromStage: 'cutting', toStage: 'finishing', qty: 40, rate: 180, dueDate: daysAgo(-4), remark: '', by: 'Sunil Fernando' },
+    ],
+    outReturns: [
+      { id: 'q1', jobId: 'o1', date: daysAgo(1), good: 12, damaged: 1, remark: '1 piece needle damage', by: 'Dilani Jayasinghe' },
+    ],
     advances: [{ id: 'v1', empId: 'e6', date: daysAgo(5), amount: 5000, note: 'Salary advance', by: 'Anusha Kumari' }],
   };
 
@@ -177,6 +193,8 @@ export function makeSeed(): DB {
   db.rejects.forEach((r) => push(r.by, r.date, '15:00', 'rejects', r));
   db.deliveries.forEach((d) => push(d.by, d.date, '08:40', 'deliveries', d));
   db.advances.forEach((a) => push(a.by, a.date, '12:15', 'advances', a));
+  db.outJobs.forEach((j) => push(j.by, j.date, '14:00', 'outJobs', j));
+  db.outReturns.forEach((r) => push(r.by, r.date, '14:30', 'outReturns', r));
   logs.sort((a, b) => a.at.localeCompare(b.at));
 
   return { ...db, logs };

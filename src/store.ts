@@ -87,6 +87,6 @@ export const useStore = create<Store>()(
       setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
       reset: () => set({ ...makeSeed(), settings: defaultSettings }),
     }),
-    { name: 'garment-erp-v1' },
+    { name: 'garment-erp-v2' },
   ),
 );

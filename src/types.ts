@@ -9,9 +9,15 @@ export type Role =
   | 'finishing_officer'
   | 'delivery_officer'
   | 'hr_officer'
-  | 'accountant';
+  | 'accountant'
+  | 'supplier';
 
-export interface User { id: string; name: string; username: string; role: Role; active: boolean }
+export interface User { id: string; name: string; username: string; role: Role; active: boolean; supplierId?: string }
+
+export interface Supplier {
+  id: string; code: string; name: string; type: 'fabric' | 'accessory' | 'outwork' | 'other';
+  contact: string; phone: string; address: string; note: string; active: boolean;
+}
 
 export interface Fabric {
   id: string; code: string; name: string; color: string; widthIn: number;
@@ -27,6 +33,7 @@ export interface StockTxn {
   type: 'in' | 'out' | 'return' | 'adjust';
   qty: number; rolls?: number; date: string; ref?: string; source?: string;
   styleId?: string; note?: string; by: string; auto?: boolean;
+  supplierId?: string; unitPrice?: number; rollQtys?: number[];
 }
 export interface Style {
   id: string; styleNo: string; name: string; category: string; photos: string[];
@@ -42,6 +49,12 @@ export interface CutOrder {
   colors: { color: string; qty: number }[]; note: string; by: string;
 }
 export type Stage = 'cutting' | 'line' | 'finishing' | 'packing' | 'store';
+/** Pieces given to an outside supplier. They leave `fromStage`; completed pieces come back into `toStage`. */
+export interface OutJob {
+  id: string; no: string; date: string; supplierId: string; styleId: string; color: string; work: string;
+  fromStage: Stage; toStage: Stage; qty: number; rate: number; dueDate: string; remark: string; by: string;
+}
+export interface OutReturn { id: string; jobId: string; date: string; good: number; damaged: number; remark: string; by: string }
 /** Pieces sent from one stage to the next. `received` is confirmed by the receiving stage. */
 export interface Move {
   id: string; date: string; styleId: string; from: Stage; to: Stage;
@@ -79,4 +92,5 @@ export interface DB {
   customers: Customer[]; deliveries: Delivery[]; employees: Employee[];
   attendance: Attendance[]; leaves: Leave[]; holidays: Holiday[]; advances: Advance[];
   logs: LogEntry[];
+  suppliers: Supplier[]; outJobs: OutJob[]; outReturns: OutReturn[];
 }

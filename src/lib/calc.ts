@@ -1,4 +1,4 @@
-import type { Attendance, CutOrder, DB, Employee, Settings, Stage, StockTxn, Style } from '../types';
+import type { Attendance, CutOrder, DB, Employee, OutJob, Settings, Stage, StockTxn, Style } from '../types';
 import { sum, toMin, today, uid } from './util';
 
 /* ---------- Stock ---------- */
@@ -32,18 +32,30 @@ export const cutWastage = (c: CutOrder) => c.fabricIssued - c.fabricUsed - c.ret
 export const STAGES: Stage[] = ['cutting', 'line', 'finishing', 'packing', 'store'];
 export const nextStage = (s: Stage): Stage | null => STAGES[STAGES.indexOf(s) + 1] ?? null;
 
-type FlowDB = Pick<DB, 'cuts' | 'moves' | 'rejects' | 'deliveries'>;
+type FlowDB = Pick<DB, 'cuts' | 'moves' | 'rejects' | 'deliveries' | 'outJobs' | 'outReturns'>;
+
+/** One outside-work order: completed, damaged and the balance still with the supplier. */
+export function jobStats(db: Pick<DB, 'outReturns'>, job: OutJob) {
+  const rs = db.outReturns.filter((r) => r.jobId === job.id);
+  const good = sum(rs, (r) => r.good);
+  const damaged = sum(rs, (r) => r.damaged);
+  return { good, damaged, bal: job.qty - good - damaged };
+}
 export function stageStats(db: FlowDB, stage: Stage, styleId?: string) {
   const ok = (x: { styleId: string }) => !styleId || x.styleId === styleId;
   const inQ =
     stage === 'cutting'
       ? sum(db.cuts.filter(ok), (c) => c.cutQty)
-      : sum(db.moves.filter((m) => ok(m) && m.to === stage && m.received != null), (m) => m.received || 0);
+      : sum(db.moves.filter((m) => ok(m) && m.to === stage && m.received != null), (m) => m.received || 0) +
+        // completed pieces returned by outside suppliers into this stage
+        sum(db.outJobs.filter((j) => ok(j) && j.toStage === stage), (j) => jobStats(db, j).good);
   const pending = sum(db.moves.filter((m) => ok(m) && m.to === stage && m.received == null), (m) => m.qty);
   const outQ =
     stage === 'store'
       ? sum(db.deliveries.filter(ok), (d) => d.qty)
-      : sum(db.moves.filter((m) => ok(m) && m.from === stage), (m) => m.qty);
+      : sum(db.moves.filter((m) => ok(m) && m.from === stage), (m) => m.qty) +
+        // pieces given out to outside suppliers from this stage
+        sum(db.outJobs.filter((j) => ok(j) && j.fromStage === stage), (j) => j.qty);
   const rej = sum(db.rejects.filter((r) => ok(r) && r.stage === stage), (r) => r.qty);
   return { inQ, pending, outQ, rej, bal: inQ - outQ - rej };
 }

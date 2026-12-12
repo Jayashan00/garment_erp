@@ -17,7 +17,7 @@ export default function UsersPage() {
   const save = () => {
     if (!f) return;
     const username = (f.username || '').trim().toLowerCase();
-    if (!f.name || !username) return setErr(t('required_err'));
+    if (!f.name || !username || (f.role === 'supplier' && !f.supplierId)) return setErr(t('required_err'));
     if (s.users.some((u) => u.username === username && u.id !== f.id)) return setErr(t('usr_dup'));
     const data = { role: 'line_supervisor', active: true, ...f, username };
     if (f.id) s.update('users', f.id, data);
@@ -83,6 +83,14 @@ export default function UsersPage() {
                 {ROLES.map((r) => <option key={r} value={r}>{t(('role_' + r) as K)}</option>)}
               </Select>
             </Field>
+            {f.role === 'supplier' && (
+              <Field label={t('supplier')}>
+                <Select value={f.supplierId || ''} onChange={(e) => setF({ ...f, supplierId: e.target.value })}>
+                  <option value="">{t('select')}</option>
+                  {s.suppliers.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+                </Select>
+              </Field>
+            )}
             <Field label={t('status')}>
               <Select value={f.active ? '1' : '0'} onChange={(e) => setF({ ...f, active: e.target.value === '1' })} disabled={f.id === s.userId}>
                 <option value="1">{t('active')}</option>

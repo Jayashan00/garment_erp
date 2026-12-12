@@ -187,7 +187,7 @@ export interface Col<T> { h: ReactNode; r: (row: T, i: number) => ReactNode; rig
  */
 export function Table<T>({ cols, rows, empty }: { cols: Col<T>[]; rows: T[]; empty?: string }) {
   const wide = useMedia(cols.length > 7 ? '(min-width: 1500px)' : '(min-width: 768px)');
-  const asTable = cols.length <= 10 && wide;
+  const asTable = cols.length <= 11 && wide;
   const isEmpty = (v: ReactNode) => v === '' || v == null || v === false;
 
   if (!rows.length)

@@ -89,6 +89,16 @@ export const HELP: Record<Lang, Record<Module, string[]>> = {
       'Choose a person or a section at the top to see only those entries.',
       'Use this page to check who received stock, who sent pieces and who confirmed them.',
     ],
+    suppliers: [
+      'Press "Add supplier" and enter the name, type, contact person, phone and address.',
+      'Choose the supplier when you receive fabric or accessories, so every purchase is linked to them.',
+      'Press "Details" to see everything a supplier has supplied and any pieces still with them.',
+    ],
+    outwork: [
+      'Press "Give work out", choose the supplier, the style number, the colour and the quantity.',
+      'When pieces come back press "Receive back" and enter the completed and damaged quantities with a remark.',
+      '"Still with supplier" shows what has not come back yet. Overdue orders are marked in red.',
+    ],
     users: [
       'Press "Add user" to give a staff member a login.',
       'The role decides which pages that person can see.',
@@ -187,6 +197,16 @@ export const HELP: Record<Lang, Record<Module, string[]>> = {
       'එක් පුද්ගලයෙකුගේ හෝ අංශයක සටහන් පමණක් බැලීමට ඉහළින් තෝරන්න.',
       'තොග ලබාගත්තේ කවුද, කෑලි යැව්වේ කවුද, තහවුරු කළේ කවුද යන්න මෙතැනින් පරීක්ෂා කරන්න.',
     ],
+    suppliers: [
+      '"සැපයුම්කරුවෙකු එකතු කරන්න" ඔබා නම, වර්ගය, සම්බන්ධ කරගත යුතු අය, දුරකථනය සහ ලිපිනය දමන්න.',
+      'රෙදි හෝ උපාංග ලබාගන්නා විට සැපයුම්කරු තෝරන්න; එවිට සෑම මිලදී ගැනීමක්ම ඔවුන්ට සම්බන්ධ වේ.',
+      'සැපයුම්කරුවෙකු සැපයූ සියල්ල සහ තවම ඔවුන් ළඟ ඇති කෑලි බැලීමට "විස්තර" ඔබන්න.',
+    ],
+    outwork: [
+      '"පිටතට වැඩ දෙන්න" ඔබා සැපයුම්කරු, මෝස්තර අංකය, වර්ණය සහ ප්‍රමාණය තෝරන්න.',
+      'කෑලි ආපසු ආ විට "ආපසු ලබාගන්න" ඔබා නිම කළ සහ හානි වූ ප්‍රමාණ සටහනක් සමඟ දමන්න.',
+      '"තවම සැපයුම්කරු ළඟ" යටතේ තවම නොආ ප්‍රමාණය පෙනේ. ප්‍රමාද වූ ඇණවුම් රතු පාටින් පෙන්වයි.',
+    ],
     users: [
       'කාර්ය මණ්ඩල සාමාජිකයෙකුට login එකක් දීමට "පරිශීලකයෙකු එකතු කරන්න" ඔබන්න.',
       'ඒ අයට පෙනෙන පිටු තීරණය වන්නේ භූමිකාව අනුවය.',
@@ -284,6 +304,16 @@ export const HELP: Record<Lang, Record<Module, string[]>> = {
       'ஒவ்வொரு பதிவும் அதைச் செய்தவரின் பெயர் மற்றும் பதவியுடன் இங்கே உள்ளது.',
       'ஒருவரின் அல்லது ஒரு பிரிவின் பதிவுகளை மட்டும் பார்க்க மேலே தேர்ந்தெடுக்கவும்.',
       'இருப்பைப் பெற்றவர் யார், துண்டுகளை அனுப்பியவர் யார், உறுதிப்படுத்தியவர் யார் என்பதை இங்கே சரிபார்க்கவும்.',
+    ],
+    suppliers: [
+      '"விநியோகஸ்தரைச் சேர்" அழுத்தி பெயர், வகை, தொடர்பு நபர், தொலைபேசி மற்றும் முகவரியை இடவும்.',
+      'துணி அல்லது துணைப் பொருட்களைப் பெறும்போது விநியோகஸ்தரைத் தேர்ந்தெடுக்கவும்; ஒவ்வொரு கொள்வனவும் அவருடன் இணைக்கப்படும்.',
+      'ஒரு விநியோகஸ்தர் வழங்கிய அனைத்தையும், இன்னும் அவரிடம் உள்ள துண்டுகளையும் பார்க்க "விவரங்கள்" அழுத்தவும்.',
+    ],
+    outwork: [
+      '"வெளியே வேலை கொடு" அழுத்தி விநியோகஸ்தர், ஸ்டைல் எண், நிறம் மற்றும் அளவைத் தேர்ந்தெடுக்கவும்.',
+      'துண்டுகள் திரும்பி வந்ததும் "திரும்பப் பெறு" அழுத்தி முடித்த மற்றும் சேதமடைந்த அளவுகளைக் குறிப்புடன் இடவும்.',
+      '"இன்னும் விநியோகஸ்தரிடம்" என்பது இன்னும் திரும்பாத அளவைக் காட்டும். தாமதமான ஆணைகள் சிவப்பில் காட்டப்படும்.',
     ],
     users: [
       'ஊழியருக்கு உள்நுழைவு வழங்க "பயனரைச் சேர்" அழுத்தவும்.',

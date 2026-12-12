@@ -3,7 +3,7 @@ import { ChevronRight, ImagePlus, Pencil, Plus, Shirt, Trash2, X } from 'lucide-
 import { useStore } from '../store';
 import { useT, type K } from '../i18n';
 import { useCan, useUser } from '../hooks';
-import { STAGES, cutWastage, shortage, stageStats, stock } from '../lib/calc';
+import { STAGES, cutWastage, jobStats, shortage, stageStats, stock } from '../lib/calc';
 import { fileToDataUrl, q, sum, today } from '../lib/util';
 import type { Style } from '../types';
 import { Badge, Btn, Card, ErrorMsg, Field, Grid, Input, Modal, Num, PageHeader, Select } from '../components/ui';
@@ -22,7 +22,9 @@ export function StyleTracker({ styleId }: { styleId: string }) {
   const delivered = stageStats(s, 'store', styleId).outQ;
   const cells = [...STAGES.map((st) => ({ k: ('st_' + st) as K, v: stageStats(s, st, styleId).bal })), { k: 'st_delivered' as K, v: delivered }];
   const short = shortage(s, styleId);
-  const rej = sum(STAGES, (st) => stageStats(s, st, styleId).rej);
+  const js = s.outJobs.filter((j) => j.styleId === styleId).map((j) => jobStats(s, j));
+  const rej = sum(STAGES, (st) => stageStats(s, st, styleId).rej) + sum(js, (x) => x.damaged);
+  const outside = sum(js, (x) => x.bal);
   return (
     <div>
       <div className="flex items-stretch gap-1 overflow-x-auto pb-1">
@@ -39,6 +41,7 @@ export function StyleTracker({ styleId }: { styleId: string }) {
       <p className="mt-2 text-xs text-stone-500">
         {t('cut_total_cut')}: <b className="text-ink-900">{q(cut)}</b> · {t('rejects')}: <b className="text-ink-900">{q(rej)}</b> · {t('sb_shortage')}:{' '}
         <b className={short ? 'text-red-600' : 'text-ink-900'}>{q(short)}</b>
+        {js.length > 0 && <> · {t('ow_with')}: <b className="text-ink-900">{q(outside)}</b></>}
       </p>
     </div>
   );

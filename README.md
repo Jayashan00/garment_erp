@@ -39,6 +39,7 @@ Password for every user: `demo` (or just tap a role card on the login page).
 | delivery   | Delivery Officer             | Delivery (+ store view) |
 | hr         | HR Officer                   | Employees, attendance, leave, payroll |
 | accounts   | Accountant                   | Costing, payroll view, delivery view, reports |
+| supplier   | Supplier (outside work)      | Only their own work orders, view only |
 
 Change who can do what in `src/lib/perm.ts`.
 
@@ -58,6 +59,9 @@ To change a role's menu order or task list, edit `OWN_ORDER` and `LIST` in `src/
 1. **Fabric store** – receive rolls (qty in yards or metres, where it came from, invoice no.). Stock, low stock and out of stock are shown per fabric.
 2. **Styles** – one style number = one design, with photos, colours, sizes, length/width, fabric per piece and accessories per piece. Only permitted roles can create style numbers.
 3. **Cutting** – a cut order issues fabric from the store automatically. Enter marker length, pieces per marker and plies; the system works out cut quantity, fabric used, wastage and actual fabric per piece. Unused fabric goes back to the store.
+- **Suppliers** – fabric, accessory and outside-work suppliers with contact details; each stock receipt is linked to a supplier with a price, and fabric can be received roll by roll.
+- **Outside work** – pieces given to an outside supplier by style number and colour; completed and damaged quantities received back with remarks; the balance still with the supplier. Pieces leave the chosen stage and completed pieces return into the chosen stage. A supplier login sees only its own orders.
+
 4. **Line → Finishing → Packing → Store** – each stage sends pieces to the next. The receiving stage confirms the count, so a shortage (200 cut, 198 received) is flagged. Balance at each stage = received − sent − rejects. The line page is the daily output record.
 5. **Delivery** – delivery notes per shop; store balance per style after each delivery. Printable.
 6. **Costing** – fabric + accessories + labour + overhead + other = cost; profit % gives the selling price.
